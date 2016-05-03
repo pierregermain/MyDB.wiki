@@ -1,0 +1,3327 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html lang="en" dir="ltr" class="ie8"><![endif]-->
+<!--[if IE 9]><html lang="en" dir="ltr" class="ie9"><![endif]-->
+<!--[if gt IE 9]><!-->
+<html class="js no-touch localstorage sessionstorage contenteditable use-opacity-transitions" dir="ltr" lang="en"><!--<![endif]--><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+        <title>Disqus Comments</title>
+
+        
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+        
+        <style>
+            html {
+                overflow: hidden;
+            }
+
+            html.not-supported {
+                overflow-y: auto;
+            }
+
+            .not-supported body {
+                font-family: Arial, sans-serif;
+                font-size: 10pt;
+            }
+
+            .not-supported ul, .not-supported li {
+                margin: 0;
+                padding: 0;
+            }
+
+            .not-supported li {
+                list-style-type: none;
+            }
+
+            .not-supported h4 a {
+                color: #000;
+                text-decoration: none;
+            }
+
+            .not-supported h4 {
+                margin: 0 0 5px;
+                padding: 5px 0;
+                border-bottom: dashed 1px #999;
+            }
+
+            .not-supported #notSupported {
+                display: block;
+                border: solid 1px red;
+                padding: 10px;
+                margin-bottom: 10px;
+                overflow: hidden;
+            }
+
+            .not-supported #notSupported p {
+                margin-bottom: 10px;
+            }
+
+            .not-supported #notSupported ul {
+                margin-left: 20px;
+            }
+
+            .not-supported #notSupported ul li {
+                margin-bottom: 5px;
+            }
+
+            #notSupported, .legacy-mode, .old-browser {
+                display: none;
+            }
+
+            .not-supported.type-1 .old-browser {
+                display: block;
+            }
+
+            .not-supported.type-2 .legacy-mode {
+                display: block;
+            }
+
+            /* A trick to hide this container unless it is absolutely necessary */
+            @media (max-width: 100000px) {
+                #postCompatContainer {
+                    display: none;
+                }
+            }
+
+            .not-supported #postCompatContainer {
+                width: 500px;
+                margin-top: 20px;
+                display: block!important;
+            }
+        </style>
+
+    <script src="a_data/config.js" charset="utf-8" type="text/javascript"></script><script src="a_data/common.js" charset="utf-8" type="text/javascript"></script><script src="a_data/lounge.js" charset="utf-8" type="text/javascript"></script><link href="a_data/lounge.css" type="text/css" rel="stylesheet"><script src="a_data/beacon.js" async="" charset="utf-8" type="text/javascript"></script><script src="a_data/ga.js" async="" charset="utf-8" type="text/javascript"></script><style id="css_1387343473718"></style><!-- base href="http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins" --><link href="a_data/discovery.css" type="text/css" rel="stylesheet"><script src="a_data/discovery.js" async="" charset="utf-8" type="text/javascript"></script><script charset="UTF-8" async="" src="a_data/event.js"></script><script charset="UTF-8" async="" src="a_data/event_003.js"></script><script charset="UTF-8" async="" src="a_data/event_002.js"></script><script charset="UTF-8" async="" src="a_data/event_004.js"></script></head>
+    <body>
+        
+        <!--[if lte IE 8]>
+<script src="//a.disquscdn.com/1387313502/build/vendor/ie8.js"></script>
+<![endif]-->
+<!--[if IE 9]>
+<script src="//a.disquscdn.com/1387313502/build/vendor/ie9.js"></script>
+<![endif]-->
+
+        
+<script type="text/json" id="disqus-urls">{
+    "root":"http://disqus.com",
+    "next":"//a.disquscdn.com/next/24b74407"
+}</script>
+
+
+        
+    
+
+    <div id="error" style="display:none;">
+        <p>We were unable to load Disqus. If you are a moderator please see our <a href="http://docs.disqus.com/help/83/"> troubleshooting guide</a>. </p>
+    </div>
+
+    
+    <script type="text/json" id="disqus-forumData">{"session":{"canModerate":false,"isReadOnly":null,"audienceSyncVerified":false,"canReply":true,"notificationCount":null,"mustVerifyEmail":false},"features":{},"forum":{"name":"Programmer Interview","language":"en","settings":{"allowAnonPost":true,"allowMedia":true,"moderatorText":"","typeface":"auto","promotedDiscoveryEnabled":false,"discoveryMax":false,"audienceSyncEnabled":false,"ssoRequired":false,"organicDiscoveryEnabled":true,"backplaneEnabled":false,"discoveryThumbnailsEnabled":false,"colorScheme":"auto","linkAffiliationEnabled":true},"url":"http://programmerinterview.com/","favicon":{"permalink":"http://disqus.com/api/forums/favicons/programmerinterview.jpg","cache":"//a.disquscdn.com/1387313502/images/favicon-default.png"},"pk":1382366,"founder":"24777880","id":"programmerinterview"}}</script>
+
+    
+    <script type="text/json" id="disqus-threadData">{"cursor":{"hasPrev":false,"total":20,"prev":null,"hasNext":false,"next":"1:0:0"},"code":0,"response":{"lastModified":1387281295,"posts":[{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"username":"dixitsingla","about":"","name":"dixitsingla","url":"","joinedAt":"2013-08-09T14:39:59","rep":1.233398,"profileUrl":"http://disqus.com/dixitsingla/","reputation":1.233398,"location":"","isPrivate":false,"isPrimary":true,"isAnonymous":false,"id":"66570889","avatar":{"small":{"permalink":"http://disqus.com/api/users/avatars/dixitsingla.jpg","cache":"//a.disquscdn.com/uploads/users/6657/889/avatar32.jpg?1376059292"},"isCustom":false,"permalink":"http://disqus.com/api/users/avatars/dixitsingla.jpg","cache":"//a.disquscdn.com/uploads/users/6657/889/avatar92.jpg?1376059292","large":{"permalink":"http://disqus.com/api/users/avatars/dixitsingla.jpg","cache":"//a.disquscdn.com/uploads/users/6657/889/avatar92.jpg?1376059292"}}},"media":[],"points":12,"isFlagged":false,"dislikes":1,"raw_message":"Best explanation\n","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-08-09T14:41:31","isEdited":true,"message":"\u003cp>Best explanation\u003cbr>\u003c/p>","id":"994522400","isDeleted":false,"likes":13},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"username":"shivam_bansal","about":"","name":"Shivam Bansal","url":"http://www.shivambansal.com/","joinedAt":"2013-09-10T18:08:55","rep":1.2327869999999999,"profileUrl":"http://disqus.com/shivam_bansal/","reputation":1.2327869999999999,"location":"New Delhi","isPrivate":true,"isPrimary":true,"isAnonymous":false,"id":"72485468","avatar":{"small":{"permalink":"http://disqus.com/api/users/avatars/shivam_bansal.jpg","cache":"//a.disquscdn.com/uploads/users/7248/5468/avatar32.jpg?1381251628"},"isCustom":false,"permalink":"http://disqus.com/api/users/avatars/shivam_bansal.jpg","cache":"//a.disquscdn.com/uploads/users/7248/5468/avatar92.jpg?1381251628","large":{"permalink":"http://disqus.com/api/users/avatars/shivam_bansal.jpg","cache":"//a.disquscdn.com/uploads/users/7248/5468/avatar92.jpg?1381251628"}}},"media":[],"points":3,"isFlagged":false,"dislikes":0,"raw_message":"This site is awesome...","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-09-13T21:20:06","isEdited":false,"message":"\u003cp>This site is awesome...\u003c/p>","id":"1043259249","isDeleted":false,"likes":3},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Richa","url":"","profileUrl":"http://disqus.com/guest/3077a21a9e5b9127e40bab85f2a555c5/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":1,"isFlagged":false,"dislikes":0,"raw_message":"Thorough Explanation :) Thank u so much for other concepts as well!","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-11-11T06:53:42","isEdited":false,"message":"\u003cp>Thorough Explanation :) Thank u so much for other concepts as well!\u003c/p>","id":"1117775396","isDeleted":false,"likes":1},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Gixx","url":"","profileUrl":"http://disqus.com/guest/fb7783ae526649dcd7a55cdcae3544b2/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":1,"isFlagged":false,"dislikes":0,"raw_message":"On the DOT... Dude","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-24T20:38:19","isEdited":false,"message":"\u003cp>On the DOT... Dude\u003c/p>","id":"1095653809","isDeleted":false,"likes":1},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Anirudh","url":"","profileUrl":"http://disqus.com/guest/87776103e4266c136229d09ea9de1b96/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":1,"isFlagged":false,"dislikes":0,"raw_message":"Thanks","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-15T13:31:08","isEdited":false,"message":"\u003cp>Thanks\u003c/p>","id":"1083057331","isDeleted":false,"likes":1},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Ravivarman","url":"","profileUrl":"http://disqus.com/guest/f98f6421f84cd2f5849092e611e8ddd4/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"Very nice explanation.!! Thanks very much..!!","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-12-17T11:54:55","isEdited":false,"message":"\u003cp>Very nice explanation.!! Thanks very much..!!\u003c/p>","id":"1167304605","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"neethu","url":"","profileUrl":"http://disqus.com/guest/c93e7ad01eb362d7121d8e3a45f95ed6/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"awsome explanation","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-12-17T07:03:44","isEdited":false,"message":"\u003cp>awsome explanation\u003c/p>","id":"1167163047","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Anwesh","url":"","profileUrl":"http://disqus.com/guest/01e690c60e3ad400cddfd5c14b3f1ead/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"I have gone through many refernce material  to understand Outer join, but i never understood...This is by far the best and the simplest explanation possible....Thanks a ton DUDU","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-12-08T13:51:45","isEdited":false,"message":"\u003cp>I have gone through many refernce material  to understand Outer join, but i never understood...This is by far the best and the simplest explanation possible....Thanks a ton DUDU\u003c/p>","id":"1154880656","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"username":"vaibhavtikoo","about":"","name":"Vaibhav Tikoo","url":"","joinedAt":"2013-11-26T07:21:37","rep":1.2324929999999998,"profileUrl":"http://disqus.com/vaibhavtikoo/","reputation":1.2324929999999998,"location":"","isPrivate":false,"isPrimary":true,"isAnonymous":false,"id":"83422187","avatar":{"small":{"permalink":"http://disqus.com/api/users/avatars/vaibhavtikoo.jpg","cache":"//a.disquscdn.com/uploads/users/8342/2187/avatar32.jpg?1385623633"},"isCustom":false,"permalink":"http://disqus.com/api/users/avatars/vaibhavtikoo.jpg","cache":"//a.disquscdn.com/uploads/users/8342/2187/avatar92.jpg?1385623633","large":{"permalink":"http://disqus.com/api/users/avatars/vaibhavtikoo.jpg","cache":"//a.disquscdn.com/uploads/users/8342/2187/avatar92.jpg?1385623633"}}},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"The way the explanation is given is just awesome...Thanks for sharing","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-11-26T07:23:51","isEdited":false,"message":"\u003cp>The way the explanation is given is just awesome...Thanks for sharing\u003c/p>","id":"1139207252","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"GLKC","url":"","profileUrl":"http://disqus.com/guest/c3c3175e6f427cfbb9305dabd1767b2e/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"Finally, clear and simple conceptual explanations that are easy to understand!  Thank You!","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-11-17T17:14:15","isEdited":false,"message":"\u003cp>Finally, clear and simple conceptual explanations that are easy to understand!  Thank You!\u003c/p>","id":"1127049009","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Fida Husain","url":"","profileUrl":"http://disqus.com/guest/701cac86e41f5f1e156722ccd53251cb/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"really very good Explanation about join","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-11-06T22:19:06","isEdited":false,"message":"\u003cp>really very good Explanation about join\u003c/p>","id":"1111747483","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Aamir Sohail","url":"","profileUrl":"http://disqus.com/guest/0279b03f64273c6cc179c8e8cfec1846/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"you are awesome bddy.. post more about hints, execution plan table's data(most confusing) also write some topics for performance tuning.... plzz","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-25T16:08:49","isEdited":false,"message":"\u003cp>you are awesome bddy.. post more about hints, execution plan table's data(most confusing) also write some topics for performance tuning.... plzz\u003c/p>","id":"1096496070","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Hegel","url":"","profileUrl":"http://disqus.com/guest/7b3dc034c93ce83b440004e0e4900ee2/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"This is good. Thank you.","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-23T07:27:23","isEdited":false,"message":"\u003cp>This is good. Thank you.\u003c/p>","id":"1093175243","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"vicky","url":"","profileUrl":"http://disqus.com/guest/a278bb8e04cae7693726ed27bd8777fe/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"what about full outer join ???","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-21T19:20:22","isEdited":false,"message":"\u003cp>what about full outer join ???\u003c/p>","id":"1091151936","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":1091151936,"author":{"name":"anas","url":"","profileUrl":"http://disqus.com/guest/3c058dd4d53b16241b0cc48e252b6319/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"full outer join gives both common and uncommon result from the tables...","isApproved":true,"isSpam":false,"thread":"647249823","depth":1,"numReports":0,"createdAt":"2013-12-09T09:39:45","isEdited":false,"message":"\u003cp>full outer join gives both common and uncommon result from the tables...\u003c/p>","id":"1155725907","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"username":"vuyanibillynyathikazi","about":"","name":"Vuyani Billy Nyathikazi","url":"","joinedAt":"2013-05-10T07:37:31","rep":1.257544,"profileUrl":"http://disqus.com/vuyanibillynyathikazi/","reputation":1.257544,"location":"","isPrivate":false,"isPrimary":true,"isAnonymous":false,"id":"50379750","avatar":{"small":{"permalink":"http://disqus.com/api/users/avatars/vuyanibillynyathikazi.jpg","cache":"//a.disquscdn.com/uploads/users/5037/9750/avatar32.jpg?1373981610"},"isCustom":false,"permalink":"http://disqus.com/api/users/avatars/vuyanibillynyathikazi.jpg","cache":"//a.disquscdn.com/uploads/users/5037/9750/avatar92.jpg?1373981610","large":{"permalink":"http://disqus.com/api/users/avatars/vuyanibillynyathikazi.jpg","cache":"//a.disquscdn.com/uploads/users/5037/9750/avatar92.jpg?1373981610"}}},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"WOW...I LIKE IT","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-14T12:25:47","isEdited":false,"message":"\u003cp>WOW...I LIKE IT\u003c/p>","id":"1081762410","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"apurva","url":"","profileUrl":"http://disqus.com/guest/b9a74510c8ccf8351930d052c4467ccb/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"osum work :)","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-09T15:14:53","isEdited":false,"message":"\u003cp>osum work :)\u003c/p>","id":"1076364850","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"anonymus","url":"","profileUrl":"http://disqus.com/guest/ae3ef4da827a904fa0c5d3f5f784247f/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"really ur site s so awesome...as u give a simple and neat explanation..i wish u post more in networking and operating systems..","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-05T00:33:25","isEdited":false,"message":"\u003cp>really ur site s so awesome...as u give a simple and neat explanation..i wish u post more in networking and operating systems..\u003c/p>","id":"1070982909","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"rd","url":"","profileUrl":"http://disqus.com/guest/7a1e0a4a64d84aac6b366f4e140d1836/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"simple and precise explanation","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-10-04T20:35:47","isEdited":false,"message":"\u003cp>simple and precise explanation\u003c/p>","id":"1070742171","isDeleted":false,"likes":0},{"isHighlighted":false,"forum":"programmerinterview","parent":null,"author":{"name":"Akash","url":"","profileUrl":"http://disqus.com/guest/a708a3e201571cecf78c6226f01057c9/","emailHash":"","avatar":{"small":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar32.png","cache":"//a.disquscdn.com/1387313502/images/noavatar32.png"},"large":{"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"permalink":"//a.disquscdn.com/1387313502/images/noavatar92.png","cache":"//a.disquscdn.com/1387313502/images/noavatar92.png"},"isAnonymous":true},"media":[],"points":0,"isFlagged":false,"dislikes":0,"raw_message":"I love this explanation,,It seems the author got the crux of sql..","isApproved":true,"isSpam":false,"thread":"647249823","depth":0,"numReports":0,"createdAt":"2013-09-23T15:49:30","isEdited":false,"message":"\u003cp>I love this explanation,,It seems the author got the crux of sql..\u003c/p>","id":"1055933111","isDeleted":false,"likes":0}],"thread":{"feed":"http://programmerinterview.disqus.com/inner_vs_outer_joins/latest.rss","uploadAdd":"//programmerinterview.disqus.com/thread/inner_vs_outer_joins/async_media_upload/","dislikes":0,"likes":28,"message":"","id":"647249823","isDeleted":false,"category":"1409940","author":"24777880","userScore":0,"moderators":[24777880],"createdAt":"2012-04-13T01:39:51","hasStreaming":false,"uploadRemove":"//programmerinterview.disqus.com/thread/inner_vs_outer_joins/async_media_remove/","isClosed":false,"link":"http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins/","slug":"inner_vs_outer_joins","forum":"programmerinterview","identifiers":["217 http://programmerinterview.com/wordpress/"],"posts":20,"userSubscription":false,"title":"Inner vs. Outer joins"}},"order":"popular"}</script>
+
+    
+
+    <div id="fixed-content"></div>
+
+
+        <script src="a_data/lounge_002.js"></script>
+        
+    
+
+<div id="layout">
+    <header>
+        
+    <div id="discovery-top"></div>
+
+    <nav id="global-nav">
+        <div id="thread-votes" class="pull-right"><div data-role="vote-button" class="thread-likes"><a href="#" data-action="upvote" title="Star this discussion">
+    <span class="notch"></span>
+    <span class="icon-star"></span>
+    <span class="counter"><span data-role="like-count">28</span></span>
+    <span class="check-mark"></span>
+</a></div></div>
+
+        <div id="realtime-toggle"></div>
+
+        <ul>
+            <li id="post-count"><h4>
+            20 comments
+        </h4></li>
+        </ul>
+    </nav>
+
+
+        
+
+        <div id="form"><form class="reply"><div class="alert error" style="display:none" role="alert">
+    <a class="close" data-action="dismiss-alert" title="Dismiss">×</a>
+    <span><!-- error goes here --></span>
+</div>
+
+<div class="postbox">
+    <div class="avatar">
+        
+            <span class="user">
+                <img data-role="user-avatar" src="a_data/noavatar92.png">
+            </span>
+        
+    </div>
+
+        <div class="textarea-wrapper" data-role="textarea" dir="auto"><div><div aria-label="Join the discussion…" style="overflow: auto; max-height: 350px;" data-role="editable" aria-multiline="true" role="textbox" tabindex="-1" class="textarea" contenteditable="true"><span class="placeholder">Join the discussion…</span></div><div></div></div>
+            <div data-role="drag-drop-placeholder" class="media-drag-hover" style="display: none">
+                <div class="drag-text">
+                    ⬇ Drag and drop your images here to upload them.
+                </div>
+            </div>
+            
+                <div class="media-preview empty" data-role="media-preview">
+                    <ul data-role="media-legacy-list"></ul>
+                    <ul data-role="media-rich-list"></ul>
+                    <div class="media-expanded empty" data-role="media-preview-expanded">
+                        
+                        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-role="media-preview-expanded-image">
+                    </div>
+                </div>
+            
+            <div class="post-actions">
+                <ul class="wysiwyg">
+                    
+                        <li>
+                            <a href="#" tabindex="-1" data-action="attach" class="attach" title="Upload Images"><span>Attach</span></a>
+                            <input data-role="media-upload" tabindex="-1" class="regular" accept="image/*" type="file">
+                        </li>
+                    
+                    
+                </ul>
+                
+                
+            </div>
+        </div>
+
+        <section data-role="auth-or-ident" class="auth-section logged-out">
+            
+                <div class="connect">
+                    <h6>Sign in with</h6>
+                    
+    <ul data-role="login-menu" class="services login-buttons">
+        
+            
+        
+        <li class="auth-disqus">
+            <button type="button" data-action="auth:disqus" title="Disqus"><i class="icon-disqus"></i></button>
+        </li>
+        <li class="auth-facebook">
+            <button type="button" data-action="auth:facebook" title="Facebook"><i class="icon-facebook-circle"></i></button>
+        </li>
+        <li class="auth-twitter">
+            <button type="button" data-action="auth:twitter" title="Twitter"><i class="icon-twitter-circle"></i></button>
+        </li>
+        <li class="auth-google">
+            <button type="button" data-action="auth:google" title="Google"><i class="icon-google-plus-circle"></i></button>
+        </li>
+        <li class="auth-signup">
+            <button type="button" data-action="auth:disqus" title="Disqus">Sign up for Disqus</button>
+        </li>
+    </ul>
+
+                </div>
+                
+<div class="guest">
+    <h6 class="guest-form-title">
+        
+            or pick a name
+        
+    </h6>
+
+    <div class="what-is-disqus help-icon">
+        <div id="rules" class="tooltip show">
+            <h3>Disqus is a conversation network</h3>
+            <ul>
+                <li><span>Disqus never moderates or censors. The rules on this community are its own.</span></li>
+                <li><span>Your email is safe with us. It's only used for moderation and optional notifications.</span></li>
+                <li><span>Don't be a jerk or do anything illegal. Everything is easier that way.</span></li>
+                </ul>
+            <p class="clearfix"><a href="http://docs.disqus.com/kb/terms-and-policies/" class="btn btn-small" target="_blank">Read full terms and conditions</a></p>
+        </div>
+    </div>
+
+    <p class="input-wrapper">
+        <input dir="auto" placeholder="Name" name="author-name" maxlength="30" type="text">
+    </p>
+
+    <div class="guest-details " data-role="guest-details">
+        <p class="input-wrapper">
+            <input dir="auto" placeholder="Email" name="author-email" type="email">
+        </p>
+
+        <p class="input-wrapper">
+            <input dir="auto" placeholder="Password" name="author-password" type="password">
+        </p>
+        
+            <div class="guest-checkbox">
+                <label>
+                    <input name="author-guest" type="checkbox">
+                    I'd rather post as guest
+                </label>
+            </div>
+        
+
+    </div>
+</div>
+<div class="proceed">
+    
+         <button type="submit" class="btn submit" aria-label="Post"><span class="icon-proceed"></span></button>
+        <button type="submit" class="btn next" aria-label="Next"><span class="icon-proceed"></span></button>
+    
+</div>
+
+            
+            
+        </section>
+</div></form></div>
+
+        
+    <div id="main-nav" class="nav">
+        <ul>
+            
+    
+
+<li data-role="post-sort" class="active dropdown sorting">
+    <a href="#" data-nav="conversation" class="dropdown-toggle publisher-nav-color" data-toggle="dropdown">
+        Best
+        
+        
+        <span class="caret"></span>
+    </a>
+    <ul class="dropdown-menu">
+        <li class="selected">
+            <a href="#" data-action="sort" data-sort="popular">Best</a>
+        </li>
+
+        <li>
+            <a href="#" data-action="sort" data-sort="desc">Newest</a>
+        </li>
+
+        <li>
+            <a href="#" data-action="sort" data-sort="asc">Oldest</a>
+        </li>
+    </ul>
+</li>
+
+
+            <li><a href="#" data-nav="community" class="publisher-nav-color" id="community-tab">Community</a></li>
+            <li><a href="#" data-nav="dashboard" style="display:none" class="publisher-nav-color">My Disqus <span class="notification-count" data-role="notification-count" style="display:none"></span></a></li>
+
+            <li class="user-menu dropdown" data-role="logout"><a href="#" class="dropdown-toggle" data-toggle="dropdown">
+        <span class="cog">
+
+            <i aria-hidden="true" class="icon-cog"></i>
+
+            <span>
+            
+                Login
+            
+            </span>
+
+        </span> <span class="caret"></span>
+    </a>
+    
+    <ul class="dropdown-menu">
+        
+            <li>
+                <a href="#" data-action="auth:disqus">Disqus</a>
+            </li>
+            <li>
+                <a href="#" data-action="auth:facebook">Facebook</a>
+            </li>
+            <li>
+                <a href="#" data-action="auth:twitter">Twitter</a>
+            </li>
+            <li>
+                <a href="#" data-action="auth:google">Google</a>
+            </li>
+        
+
+        
+
+        
+
+        
+    </ul></li>
+
+            <li id="thread-share-menu" class="share-menu dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" title="Share">
+                    <span class="label">Share</span> <span class="icon-export"></span>
+                </a>
+                <ul class="share-menu dropdown-menu pull-right">
+                    <li class="share">Share this discussion on
+                        <ul>
+                            <li class="twitter">
+                                <a data-action="share:twitter" href="#">Twitter</a>
+                            </li>
+                            <li class="facebook">
+                                <a data-action="share:facebook" href="#">Facebook</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    </header>
+
+    <section id="conversation" data-role="main" data-outbound-link="embed:comments">
+
+        <div id="posts">
+            <button class="alert realtime" style="display: none" data-role="realtime-notification">
+                <!-- Show 2 new posts. -->
+            </button>
+
+            <!-- This message appears when there are no comments -->
+            <div id="no-posts" style="display:none">Be the first to comment.</div>
+
+            <ul id="post-list" class="post-list"><li id="post-994522400" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar hovercard">
+            <a href="http://disqus.com/dixitsingla/" class="user" data-action="profile" data-user="66570889">
+                <img src="a_data/noavatar92.png" alt="Avatar">
+            </a>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author publisher-anchor-color"><a href="#" data-action="profile" data-user="66570889">dixitsingla</a></span>
+                            
+                                
+                            
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-994522400" data-role="relative-time" class="time-ago" title="Friday, August 9 2013 9:41 AM">4 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>Best explanation<br></p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:994522400">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-13" data-action="upvote" title="">
+        <span class="updatable count" data-role="likes">13</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-1" title="Vote down">
+        <span class="updatable count" data-role="dislikes">1</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-994522400">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1043259249" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar hovercard">
+            <a href="http://disqus.com/shivam_bansal/" class="user" data-action="profile" data-user="72485468">
+                <img src="a_data/noavatar92.png" alt="Avatar">
+            </a>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author publisher-anchor-color"><a href="#" data-action="profile" data-user="72485468">Shivam Bansal</a></span>
+                            
+                                
+                            
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1043259249" data-role="relative-time" class="time-ago" title="Friday, September 13 2013 4:20 PM">3 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>This site is awesome...</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1043259249">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-3" data-action="upvote" title="">
+        <span class="updatable count" data-role="likes">3</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1043259249">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1117775396" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Richa</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1117775396" data-role="relative-time" class="time-ago" title="Monday, November 11 2013 12:53 AM">a month ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>Thorough Explanation :) Thank u so much for other concepts as well!</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1117775396">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-1" data-action="upvote" title="">
+        <span class="updatable count" data-role="likes">1</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1117775396">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1095653809" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Gixx</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1095653809" data-role="relative-time" class="time-ago" title="Thursday, October 24 2013 3:38 PM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>On the DOT... Dude</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1095653809">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-1" data-action="upvote" title="">
+        <span class="updatable count" data-role="likes">1</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1095653809">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1083057331" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Anirudh</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1083057331" data-role="relative-time" class="time-ago" title="Tuesday, October 15 2013 8:31 AM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>Thanks</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1083057331">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-1" data-action="upvote" title="">
+        <span class="updatable count" data-role="likes">1</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1083057331">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1167304605" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Ravivarman</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1167304605" data-role="relative-time" class="time-ago" title="Tuesday, December 17 2013 5:54 AM">18 hours ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>Very nice explanation.!! Thanks very much..!!</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1167304605">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1167304605">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1167163047" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">neethu</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1167163047" data-role="relative-time" class="time-ago" title="Tuesday, December 17 2013 1:03 AM">a day ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>awsome explanation</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1167163047">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1167163047">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1154880656" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Anwesh</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1154880656" data-role="relative-time" class="time-ago" title="Sunday, December 8 2013 7:51 AM">10 days ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>I have gone through many refernce
+ material  to understand Outer join, but i never understood...This is by
+ far the best and the simplest explanation possible....Thanks a ton DUDU</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1154880656">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1154880656">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1139207252" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar hovercard">
+            <a href="http://disqus.com/vaibhavtikoo/" class="user" data-action="profile" data-user="83422187">
+                <img src="a_data/noavatar92.png" alt="Avatar">
+            </a>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author publisher-anchor-color"><a href="#" data-action="profile" data-user="83422187">Vaibhav Tikoo</a></span>
+                            
+                                
+                            
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1139207252" data-role="relative-time" class="time-ago" title="Tuesday, November 26 2013 1:23 AM">22 days ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>The way the explanation is given is just awesome...Thanks for sharing</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1139207252">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1139207252">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1127049009" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">GLKC</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1127049009" data-role="relative-time" class="time-ago" title="Sunday, November 17 2013 11:14 AM">a month ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>Finally, clear and simple conceptual explanations that are easy to understand!  Thank You!</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1127049009">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1127049009">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1111747483" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Fida Husain</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1111747483" data-role="relative-time" class="time-ago" title="Wednesday, November 6 2013 4:19 PM">a month ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>really very good Explanation about join</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1111747483">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1111747483">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1096496070" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Aamir Sohail</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1096496070" data-role="relative-time" class="time-ago" title="Friday, October 25 2013 11:08 AM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>you are awesome bddy.. post more 
+about hints, execution plan table's data(most confusing) also write some
+ topics for performance tuning.... plzz</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1096496070">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1096496070">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1093175243" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Hegel</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1093175243" data-role="relative-time" class="time-ago" title="Wednesday, October 23 2013 2:27 AM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>This is good. Thank you.</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1093175243">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1093175243">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1091151936" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">vicky</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1091151936" data-role="relative-time" class="time-ago" title="Monday, October 21 2013 2:20 PM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>what about full outer join ???</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1091151936">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1091151936">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"><li id="post-1155725907" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">anas</span>
+                        
+
+                        
+                            <span><a href="#comment-1091151936" class="parent-link" data-role="parent-link"><i aria-hidden="true" class="icon-forward" title="in reply to"></i> vicky</a></span>
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1155725907" data-role="relative-time" class="time-ago" title="Monday, December 9 2013 3:39 AM">9 days ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>full outer join gives both common and uncommon result from the tables...</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1155725907">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1155725907">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li></ul></li><li id="post-1081762410" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar hovercard">
+            <a href="http://disqus.com/vuyanibillynyathikazi/" class="user" data-action="profile" data-user="50379750">
+                <img src="a_data/noavatar92.png" alt="Avatar">
+            </a>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author publisher-anchor-color"><a href="#" data-action="profile" data-user="50379750">Vuyani Billy Nyathikazi</a></span>
+                            
+                                
+                            
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1081762410" data-role="relative-time" class="time-ago" title="Monday, October 14 2013 7:25 AM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>WOW...I LIKE IT</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1081762410">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1081762410">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1076364850" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">apurva</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1076364850" data-role="relative-time" class="time-ago" title="Wednesday, October 9 2013 10:14 AM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>osum work :)</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1076364850">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1076364850">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1070982909" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">anonymus</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1070982909" data-role="relative-time" class="time-ago" title="Friday, October 4 2013 7:33 PM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>really ur site s so awesome...as u give a simple and neat explanation..i wish u post more in networking and operating systems..</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1070982909">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1070982909">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1070742171" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">rd</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1070742171" data-role="relative-time" class="time-ago" title="Friday, October 4 2013 3:35 PM">2 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>simple and precise explanation</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1070742171">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1070742171">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li><li id="post-1055933111" class="post"><div data-role="post-content" class="post-content
+    
+    
+    
+">
+    <div class="indicator"></div>
+
+    
+        
+            
+    
+        <div class="avatar">
+            <div class="user"><img src="a_data/noavatar92.png" class="user" alt="Avatar"></div>
+        </div>
+    
+
+            <div class="post-body">
+                <header>
+                    <span class="post-byline">
+                        
+                            <span class="author">Akash</span>
+                        
+
+                        
+                    </span>
+
+                    <div class="post-meta">
+                        <span class="bullet time-ago-bullet" aria-hidden="true">•</span>
+
+                        
+                            <a href="#comment-1055933111" data-role="relative-time" class="time-ago" title="Monday, September 23 2013 10:49 AM">3 months ago</a>
+                        
+                    </div>
+
+                    
+    <ul class="post-menu" data-role="menu">
+        <li class="collapse">
+            <a href="#" data-action="collapse" title="Collapse"><span>−</span></a>
+        </li>
+        <li class="expand">
+            <a href="#" data-action="collapse" title="Expand"><span>+</span></a>
+        </li>
+
+        <li class="dropdown" role="menu">
+            
+                
+                    
+                        <a class="dropdown-toggle" href="#" data-action="flag" data-role="flag" title="Flag as inappropriate">
+                            <i aria-hidden="true" class="icon icon-untitled-3"></i>
+                        </a>
+                    
+                
+            
+        </li>
+    </ul>
+
+                </header>
+
+                
+                <div class="post-body-inner">
+                    
+                    <div class="post-message-container" data-role="message-container">
+                        
+                        <div class="publisher-anchor-color" data-role="message-content">
+                            <div class="post-message " data-role="message" dir="auto">
+                                
+                                    <p>I love this explanation,,It seems the author got the crux of sql..</p>
+                                
+                            </div>
+
+                            <div class="post-media"><ul data-role="post-media-list"></ul></div>
+                        </div>
+                    </div>
+                    <a class="see-more hidden" title="see more" data-action="see-more">see more</a>
+                </div>
+
+                <footer>
+                    
+    
+        <menu>
+            <li class="realtime" data-role="realtime-notification:1055933111">
+                <span style="display:none;" class="realtime-replies"></span>
+                <a style="display:none;" href="#" class="btn small"></a>
+                 <!-- Realtime notification about new replies -->
+            </li>
+
+            <li class="voting" data-role="voting">
+                
+    <a href="#" class="vote-up  count-0" data-action="upvote" title="Vote up">
+        <span class="updatable count" data-role="likes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow-2"></i></span>
+    </a>
+    <a class="vote-down  count-0" title="Vote down">
+        <span class="updatable count" data-role="dislikes">0</span>
+        <span class="control"><i aria-hidden="true" class="icon icon-arrow"></i></span>
+        <span class="tooltip">You must sign in to down-vote this post.</span>
+    </a>
+
+            </li>
+            <li class="bullet" aria-hidden="true">•</li>
+
+            
+                
+
+                
+                    <li class="reply"><a href="#" data-action="reply"><i class="icon icon-mobile icon-reply"></i><span class="text">Reply</span></a></li>
+                    <li class="bullet" aria-hidden="true">•</li>
+                
+            
+
+            <li class="share">
+                <a class="toggle"><i class="icon icon-mobile icon-share"></i><span class="text">Share ›</span></a>
+                <ul>
+                    <li class="twitter"><a href="#" data-action="share:twitter">Twitter</a></li>
+                    <li class="facebook"><a href="#" data-action="share:facebook">Facebook</a></li>
+                    <li class="link"><a href="#comment-1055933111">Link</a></li>
+                </ul>
+            </li>
+        </menu>
+    
+
+                </footer>
+            </div>
+
+         
+     
+
+    <div data-role="blacklist-form"></div>
+    <div class="reply-form-container" data-role="reply-form"></div>
+</div>
+
+<!-- Child comments are appended here -->
+<ul data-role="children" class="children"></ul></li></ul>
+
+            <div class="load-more" data-role="more" style="display:none">
+                <a href="#" data-action="more-posts" class="btn">Load more comments</a>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="community" style="display:none" data-role="main" data-outbound-link="embed:community"><div>
+    <div class="primary">
+        <h3>Top Discussions on 
+    <strong>Programmer Interview</strong>
+</h3>
+        <div data-role="top-threads"><ol class="loading" id="top-threads"></ol></div>
+    </div>
+
+    <div class="secondary">
+        <h3>Top Commenters</h3>
+
+        <div data-role="top-users"><ol class="loading" id="top-users"></ol></div>
+    </div>
+</div></section>
+
+    <section id="dashboard" style="display:none" data-role="main">
+        <!-- Dashboard goes here -->
+        <!-- Default message if there are no notifications or activity to show -->
+        <p style="line-height: 1.4">Nothing for you here ... yet. But as you comment with Disqus and follow
+        other Disqus users, you will start to receive notifications here, as well as a personalized
+        feed of activity by you and the people you follow. So get out there and participate in
+        some discussions!</p>
+    </section>
+
+    <section id="profile" style="display:none" data-role="main">
+    </section>
+
+    
+    <div style="position: static; visibility: visible; display: block; width: 100%;" id="discovery"><div id="discovery-main-c289" class="discovery-main">
+    <div id="discovery-note" style="display:none;">
+        
+<div class="alert">
+  <a href="#" class="close" data-action="discovery-help-close" title="Close this box">×</a>
+  Disqus helps you find new and interesting content, discussions and 
+products. Some sponsors and ecommerce sites may pay us for these 
+recommendations and links. 
+    <a href="http://help.disqus.com/customer/portal/articles/666278-introducing-promoted-discovery-and-f-a-q-" target="_blank">Learn more</a>
+ or 
+    <a href="https://www.surveymonkey.com/s/GHK872T" target="_blank">
+        give us feedback</a>.
+  
+</div>
+
+    </div>
+
+    
+        <section id="col-organic-c289" class="col-organic">
+            <header class="discovery-col-header">
+                
+                    
+                    <div class="discovery-options">
+                        <span class="publisher-anchor-color"><a href="#" class="discovery-help" data-action="discovery-help">What's this?</a></span>
+                    </div>
+                
+
+                
+                    <h2>Also on 
+    <strong>Programmer Interview</strong>
+</h2>
+                
+                
+
+            </header>
+            <ul class="discovery-posts"><li class="discovery-post" id="discovery-link-organic-1558448280">
+            
+                <header class="discovery-post-header">
+                    <h3 title="Virtual Destructors">
+                        <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Fc-cplusplus%2Fvirtual-destructors%2F%3AbVK52eC7hgzWUqow3aOBMwrmgN0&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1558448280&amp;zone=internal_discovery" data-role="discovery-thread-title" class="title publisher-anchor-color line-truncate" data-line-truncate="2">
+                            Virtual Destructors
+                        </a>
+
+                        
+                        
+                        
+
+                    </h3>
+
+                    
+                        <ul class="meta">
+                            
+                                <li class="comments">
+                                    
+    
+        3 comments
+    
+
+                                </li>
+                            
+                            
+                                <li class="time">5 months ago</li>
+                            
+                        </ul>
+                    
+
+                </header>
+
+                
+                    
+    <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Fc-cplusplus%2Fvirtual-destructors%2F%3AbVK52eC7hgzWUqow3aOBMwrmgN0&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1558448280&amp;zone=internal_discovery" class="top-comment" data-role="discovery-top-comment">
+        <img alt="Avatar" data-role="discovery-avatar">
+        <p><span class="user" data-role="discovery-top-comment-author">harshal</span> — <span data-role="discovery-top-comment-snippet" class="line-truncate" data-line-truncate="3"> Base *basePtr = new Derive();In above line, why one has to use base …</span></p>
+    </a>
+
+                
+
+            
+        </li>
+    
+        <li class="discovery-post" id="discovery-link-organic-1549283864">
+            
+                <header class="discovery-post-header">
+                    <h3 title="Hash Tables versus Binary Search Trees">
+                        <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Fdata-structures%2Fhash-tables-versus-binary-search-trees%2F%3AxAy0vqigESlA2cWN5Boxd0CpC2Y&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1549283864&amp;zone=internal_discovery" data-role="discovery-thread-title" class="title publisher-anchor-color line-truncate" data-line-truncate="2">
+                            Hash Tables versus Binary Search Trees
+                        </a>
+
+                        
+                        
+                        
+
+                    </h3>
+
+                    
+                        <ul class="meta">
+                            
+                                <li class="comments">
+                                    
+    
+        2 comments
+    
+
+                                </li>
+                            
+                            
+                                <li class="time">5 months ago</li>
+                            
+                        </ul>
+                    
+
+                </header>
+
+                
+                    
+    <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Fdata-structures%2Fhash-tables-versus-binary-search-trees%2F%3AxAy0vqigESlA2cWN5Boxd0CpC2Y&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1549283864&amp;zone=internal_discovery" class="top-comment" data-role="discovery-top-comment">
+        <img alt="Avatar" data-role="discovery-avatar">
+        <p><span class="user" data-role="discovery-top-comment-author">ganesh</span> — <span data-role="discovery-top-comment-snippet" class="line-truncate" data-line-truncate="3">thanks</span></p>
+    </a>
+
+                
+
+            
+        </li>
+    
+        <li class="discovery-post" id="discovery-link-organic-1558499480">
+            
+                <header class="discovery-post-header">
+                    <h3 title="Example of Threading and Synchronization">
+                        <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Foperating-systems%2Fexample-of-threading-and-synchronization-2%2F%3AW68ARzFiI2y83lvXVVRAWBoRozk&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1558499480&amp;zone=internal_discovery" data-role="discovery-thread-title" class="title publisher-anchor-color line-truncate" data-line-truncate="2">
+                            Example of Threading and Synchronization
+                        </a>
+
+                        
+                        
+                        
+
+                    </h3>
+
+                    
+                        <ul class="meta">
+                            
+                                <li class="comments">
+                                    
+    
+        7 comments
+    
+
+                                </li>
+                            
+                            
+                                <li class="time">5 months ago</li>
+                            
+                        </ul>
+                    
+
+                </header>
+
+                
+                    
+    <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Foperating-systems%2Fexample-of-threading-and-synchronization-2%2F%3AW68ARzFiI2y83lvXVVRAWBoRozk&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1558499480&amp;zone=internal_discovery" class="top-comment" data-role="discovery-top-comment">
+        <img alt="Avatar" data-role="discovery-avatar">
+        <p><span class="user" data-role="discovery-top-comment-author">parita</span> — <span data-role="discovery-top-comment-snippet" class="line-truncate" data-line-truncate="3">Very good explanation and thanx</span></p>
+    </a>
+
+                
+
+            
+        </li>
+    
+        <li class="discovery-post" id="discovery-link-organic-1529452758">
+            
+                <header class="discovery-post-header">
+                    <h3 title="Pure Virtual Function">
+                        <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Fc-cplusplus%2Fpure-virtual-function%2F%3AQpQsoofYr1sT-1PAu_QH2LClipg&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1529452758&amp;zone=internal_discovery" data-role="discovery-thread-title" class="title publisher-anchor-color line-truncate" data-line-truncate="2">
+                            Pure Virtual Function
+                        </a>
+
+                        
+                        
+                        
+
+                    </h3>
+
+                    
+                        <ul class="meta">
+                            
+                                <li class="comments">
+                                    
+    
+        2 comments
+    
+
+                                </li>
+                            
+                            
+                                <li class="time">5 months ago</li>
+                            
+                        </ul>
+                    
+
+                </header>
+
+                
+                    
+    <a href="http://redirect.disqus.com/url?url=http%3A%2F%2Fwww.programmerinterview.com%2Findex.php%2Fc-cplusplus%2Fpure-virtual-function%2F%3AQpQsoofYr1sT-1PAu_QH2LClipg&amp;imp=6ph73r414ks4mq&amp;prev_imp&amp;forum_id=1382366&amp;forum=programmerinterview&amp;thread_id=647249823&amp;major_version=metadata&amp;thread=1529452758&amp;zone=internal_discovery" class="top-comment" data-role="discovery-top-comment">
+        <img alt="Avatar" data-role="discovery-avatar">
+        <p><span class="user" data-role="discovery-top-comment-author">Dhimant Thanki</span> — <span data-role="discovery-top-comment-snippet" class="line-truncate" data-line-truncate="3">concept clearing explanation... very nice</span></p>
+    </a>
+
+                
+
+            
+        </li></ul>
+        </section>
+    
+
+</div></div>
+
+    <div id="footer">
+        <ul>
+            <li class="logo"><a href="http://disqus.com/" title="Powered by Disqus">Powered by Disqus</a></li>
+            <li id="thread-subscribe-button" class="email"> <!-- Three options: nothing, show-form, subscribed -->
+                <div class="default">
+                    <a href="#" data-action="subscribe" title="Subscribe and get email updates from this discussion"><i aria-hidden="true" class="icon-mail"></i><span class="clip">Subscribe</span> <i aria-hidden="true" class="icon-checkmark"></i></a>
+                </div>
+                <div class="form">
+                    <div class="input-wrapper"><input id="thread-subscribe-email" placeholder="yourname@email.com" type="email"></div>
+                </div>
+            </li>
+            <li class="install">
+                <a href="https://disqus.com/websites/?utm_source=programmerinterview&amp;utm_medium=Disqus-Footer" target="_blank">
+                    <i aria-hidden="true" class="icon-disqus"></i>
+                    <span class="clip">Add Disqus to your site</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div></body></html>

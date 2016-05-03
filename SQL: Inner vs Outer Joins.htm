@@ -1,0 +1,1379 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html style="height: 100%;" xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head profile="http://gmpg.org/xfn/11">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>SQL: Inner vs Outer Joins</title>
+
+
+
+
+<link rel="stylesheet" href="SQL:%20Inner%20vs%20Outer%20Joins_files/style.css" type="text/css" media="screen">
+
+
+
+<link rel="alternate" type="application/rss+xml" title="Programmer and Software Interview Questions and Answers RSS Feed" href="http://www.programmerinterview.com/index.php/feed/">
+<link rel="alternate" type="application/atom+xml" title="Programmer and Software Interview Questions and Answers Atom Feed" href="http://www.programmerinterview.com/index.php/feed/atom/">
+<link rel="pingback" href="http://www.programmerinterview.com/xmlrpc.php">
+
+
+<link href="SQL:%20Inner%20vs%20Outer%20Joins_files/translateelement.css" charset="UTF-8" rel="stylesheet" type="text/css"><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/inner-vs-outer-joins.htm" async=""></script><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/plusone.js" async="" type="text/javascript"></script><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/widgets.js" id="twitter-wjs"></script><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/main.js" charset="UTF-8" type="text/javascript"></script><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/embed.js" async="" type="text/javascript"></script><style type="text/css">.fb_hidden{position:absolute;top:-10000px;z-index:10001}
+.fb_invisible{display:none}
+.fb_reset{background:none;border:0;border-spacing:0;color:#000;cursor:auto;direction:ltr;font-family:"lucida grande", tahoma, verdana, arial, sans-serif;font-size:11px;font-style:normal;font-variant:normal;font-weight:normal;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal}
+.fb_reset > div{overflow:hidden}
+.fb_link img{border:none}
+.fb_dialog{background:rgba(82, 82, 82, .7);position:absolute;top:-10000px;z-index:10001}
+.fb_dialog_advanced{padding:10px;-moz-border-radius:8px;-webkit-border-radius:8px;border-radius:8px}
+.fb_dialog_content{background:#fff;color:#333}
+.fb_dialog_close_icon{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 0 transparent;_background-image:url(http://static.ak.fbcdn.net/rsrc.php/v2/yL/r/s816eWC-2sl.gif);cursor:pointer;display:block;height:15px;position:absolute;right:18px;top:17px;width:15px;top:8px\9;right:7px\9}
+.fb_dialog_mobile .fb_dialog_close_icon{top:5px;left:5px;right:auto}
+.fb_dialog_padding{background-color:transparent;position:absolute;width:1px;z-index:-1}
+.fb_dialog_close_icon:hover{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -15px transparent;_background-image:url(http://static.ak.fbcdn.net/rsrc.php/v2/yL/r/s816eWC-2sl.gif)}
+.fb_dialog_close_icon:active{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/yq/r/IE9JII6Z1Ys.png) no-repeat scroll 0 -30px transparent;_background-image:url(http://static.ak.fbcdn.net/rsrc.php/v2/yL/r/s816eWC-2sl.gif)}
+.fb_dialog_loader{background-color:#f2f2f2;border:1px solid #606060;font-size:24px;padding:20px}
+.fb_dialog_top_left,
+.fb_dialog_top_right,
+.fb_dialog_bottom_left,
+.fb_dialog_bottom_right{height:10px;width:10px;overflow:hidden;position:absolute}
+.fb_dialog_top_left{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/ye/r/8YeTNIlTZjm.png) no-repeat 0 0;left:-10px;top:-10px}
+.fb_dialog_top_right{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/ye/r/8YeTNIlTZjm.png) no-repeat 0 -10px;right:-10px;top:-10px}
+.fb_dialog_bottom_left{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/ye/r/8YeTNIlTZjm.png) no-repeat 0 -20px;bottom:-10px;left:-10px}
+.fb_dialog_bottom_right{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/ye/r/8YeTNIlTZjm.png) no-repeat 0 -30px;right:-10px;bottom:-10px}
+.fb_dialog_vert_left,
+.fb_dialog_vert_right,
+.fb_dialog_horiz_top,
+.fb_dialog_horiz_bottom{position:absolute;background:#525252;filter:alpha(opacity=70);opacity:.7}
+.fb_dialog_vert_left,
+.fb_dialog_vert_right{width:10px;height:100%}
+.fb_dialog_vert_left{margin-left:-10px}
+.fb_dialog_vert_right{right:0;margin-right:-10px}
+.fb_dialog_horiz_top,
+.fb_dialog_horiz_bottom{width:100%;height:10px}
+.fb_dialog_horiz_top{margin-top:-10px}
+.fb_dialog_horiz_bottom{bottom:0;margin-bottom:-10px}
+.fb_dialog_iframe{line-height:0}
+.fb_dialog_content .dialog_title{background:#6d84b4;border:1px solid #3b5998;color:#fff;font-size:14px;font-weight:bold;margin:0}
+.fb_dialog_content .dialog_title > span{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/yd/r/Cou7n-nqK52.gif)
+no-repeat 5px 50%;float:left;padding:5px 0 7px 26px}
+body.fb_hidden{-webkit-transform:none;height:100%;margin:0;overflow:visible;position:absolute;top:-10000px;left:0;width:100%}
+.fb_dialog.fb_dialog_mobile.loading{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/ya/r/3rhSv5V8j3o.gif)
+white no-repeat 50% 50%;min-height:100%;min-width:100%;overflow:hidden;position:absolute;top:0;z-index:10001}
+.fb_dialog.fb_dialog_mobile.loading.centered{max-height:590px;min-height:590px;max-width:500px;min-width:500px}
+#fb-root #fb_dialog_ipad_overlay{background:rgba(0, 0, 0, .45);position:absolute;left:0;top:0;width:100%;min-height:100%;z-index:10000}
+#fb-root #fb_dialog_ipad_overlay.hidden{display:none}
+.fb_dialog.fb_dialog_mobile.loading iframe{visibility:hidden}
+.fb_dialog_content .dialog_header{-webkit-box-shadow:white 0 1px 1px -1px inset;background:-webkit-gradient(linear, 0% 0%, 0% 100%, from(#738ABA), to(#2C4987));border-bottom:1px solid;border-color:#1d4088;color:#fff;font:14px Helvetica, sans-serif;font-weight:bold;text-overflow:ellipsis;text-shadow:rgba(0, 30, 84, .296875) 0 -1px 0;vertical-align:middle;white-space:nowrap}
+.fb_dialog_content .dialog_header table{-webkit-font-smoothing:subpixel-antialiased;height:43px;width:100%
+}
+.fb_dialog_content .dialog_header td.header_left{font-size:12px;padding-left:5px;vertical-align:middle;width:60px
+}
+.fb_dialog_content .dialog_header td.header_right{font-size:12px;padding-right:5px;vertical-align:middle;width:60px
+}
+.fb_dialog_content .touchable_button{background:-webkit-gradient(linear, 0% 0%, 0% 100%, from(#4966A6),
+color-stop(0.5, #355492), to(#2A4887));border:1px solid #29447e;-webkit-background-clip:padding-box;-webkit-border-radius:3px;-webkit-box-shadow:rgba(0, 0, 0, .117188) 0 1px 1px inset,
+rgba(255, 255, 255, .167969) 0 1px 0;display:inline-block;margin-top:3px;max-width:85px;line-height:18px;padding:4px 12px;position:relative}
+.fb_dialog_content .dialog_header .touchable_button input{border:none;background:none;color:#fff;font:12px Helvetica, sans-serif;font-weight:bold;margin:2px -12px;padding:2px 6px 3px 6px;text-shadow:rgba(0, 30, 84, .296875) 0 -1px 0}
+.fb_dialog_content .dialog_header .header_center{color:#fff;font-size:16px;font-weight:bold;line-height:18px;text-align:center;vertical-align:middle}
+.fb_dialog_content .dialog_content{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/y9/r/jKEcVPZFk-2.gif) no-repeat 50% 50%;border:1px solid #555;border-bottom:0;border-top:0;height:150px}
+.fb_dialog_content .dialog_footer{background:#f2f2f2;border:1px solid #555;border-top-color:#ccc;height:40px}
+#fb_dialog_loader_close{float:left}
+.fb_dialog.fb_dialog_mobile .fb_dialog_close_button{text-shadow:rgba(0, 30, 84, .296875) 0 -1px 0}
+.fb_dialog.fb_dialog_mobile .fb_dialog_close_icon{visibility:hidden}
+.fb_iframe_widget{display:inline-block;position:relative}
+.fb_iframe_widget span{display:inline-block;position:relative;text-align:justify}
+.fb_iframe_widget iframe{position:absolute}
+.fb_iframe_widget_lift{z-index:1}
+.fb_hide_iframes iframe{position:relative;left:-10000px}
+.fb_iframe_widget_loader{position:relative;display:inline-block}
+.fb_iframe_widget_fluid{display:inline}
+.fb_iframe_widget_fluid span{width:100%}
+.fb_iframe_widget_loader iframe{min-height:32px;z-index:2;zoom:1}
+.fb_iframe_widget_loader .FB_Loader{background:url(http://static.ak.fbcdn.net/rsrc.php/v2/y9/r/jKEcVPZFk-2.gif) no-repeat;height:32px;width:32px;margin-left:-16px;position:absolute;left:50%;z-index:4}
+.fb_connect_bar_container div,
+.fb_connect_bar_container span,
+.fb_connect_bar_container a,
+.fb_connect_bar_container img,
+.fb_connect_bar_container strong{background:none;border-spacing:0;border:0;direction:ltr;font-style:normal;font-variant:normal;letter-spacing:normal;line-height:1;margin:0;overflow:visible;padding:0;text-align:left;text-decoration:none;text-indent:0;text-shadow:none;text-transform:none;visibility:visible;white-space:normal;word-spacing:normal;vertical-align:baseline}
+.fb_connect_bar_container{position:fixed;left:0 !important;right:0 !important;height:42px !important;padding:0 25px !important;margin:0 !important;vertical-align:middle !important;border-bottom:1px solid #333 !important;background:#3b5998 !important;z-index:99999999 !important;overflow:hidden !important}
+.fb_connect_bar_container_ie6{position:absolute;top:expression(document.compatMode=="CSS1Compat"? document.documentElement.scrollTop+"px":body.scrollTop+"px")}
+.fb_connect_bar{position:relative;margin:auto;height:100%;width:100%;padding:6px 0 0 0 !important;background:none;color:#fff !important;font-family:"lucida grande", tahoma, verdana, arial, sans-serif !important;font-size:13px !important;font-style:normal !important;font-variant:normal !important;font-weight:normal !important;letter-spacing:normal !important;line-height:1 !important;text-decoration:none !important;text-indent:0 !important;text-shadow:none !important;text-transform:none !important;white-space:normal !important;word-spacing:normal !important}
+.fb_connect_bar a:hover{color:#fff}
+.fb_connect_bar .fb_profile img{height:30px;width:30px;vertical-align:middle;margin:0 6px 5px 0}
+.fb_connect_bar div a,
+.fb_connect_bar span,
+.fb_connect_bar span a{color:#bac6da;font-size:11px;text-decoration:none}
+.fb_connect_bar .fb_buttons{float:right;margin-top:7px}
+.fb_edge_widget_with_comment{position:relative;*z-index:1000}
+.fb_edge_widget_with_comment span.fb_edge_comment_widget{position:absolute}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget{z-index:1}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget .FB_Loader{left:0;top:1px;margin-top:6px;margin-left:0;background-position:50% 50%;background-color:#fff;height:150px;width:394px;border:1px #666 solid;border-bottom:2px solid #283e6c;z-index:1}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget.dark .FB_Loader{background-color:#000;border-bottom:2px solid #ccc}
+.fb_edge_widget_with_comment span.fb_send_button_form_widget.siderender
+.FB_Loader{margin-top:0}
+.fbpluginrecommendationsbarleft,
+.fbpluginrecommendationsbarright{position:fixed !important;bottom:0;z-index:999}
+.fbpluginrecommendationsbarleft{left:10px}
+.fbpluginrecommendationsbarright{right:10px}</style><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/element_main.js" charset="UTF-8" type="text/javascript"></script><script charset="UTF-8" async="" src="SQL:%20Inner%20vs%20Outer%20Joins_files/alfie.js"></script></head><body style="position: relative; min-height: 100%; top: 0px;" id="nothome"><div class=" fb_reset" id="fb-root"><div style="position: absolute; top: -10000px; height: 0px; width: 0px;"><div><iframe src="SQL:%20Inner%20vs%20Outer%20Joins_files/xd_arbiter.htm" style="border: medium none;" tab-index="-1" title="Facebook Cross Domain Communication Frame" aria-hidden="true" id="fb_xdm_frame_http" allowtransparency="true" name="fb_xdm_frame_http" frameborder="0" scrolling="no"></iframe><iframe src="SQL:%20Inner%20vs%20Outer%20Joins_files/xd_arbiter_002.htm" style="border: medium none;" tab-index="-1" title="Facebook Cross Domain Communication Frame" aria-hidden="true" id="fb_xdm_frame_https" allowtransparency="true" name="fb_xdm_frame_https" frameborder="0" scrolling="no"></iframe></div></div><div style="position: absolute; top: -10000px; height: 0px; width: 0px;"><div></div></div></div>
+<script src="SQL:%20Inner%20vs%20Outer%20Joins_files/plusone.js" async="" type="text/javascript"></script><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/all.js" id="facebook-jssdk"></script><script>(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/en_US/all.js#xfbml=1";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+<script type="text/javascript">
+function clearText(thefield) {
+  if (thefield.defaultValue==thefield.value) { thefield.value = "" }
+} 
+function replaceText(thefield) {
+  if (thefield.value=="") { thefield.value = thefield.defaultValue }
+}
+</script>
+
+<script charset="utf-8" src="SQL:%20Inner%20vs%20Outer%20Joins_files/widget.js"></script>
+
+<!--Google Plus code -->
+
+<script type="text/javascript">
+window.___gcfg = {lang: 'en'};
+(function() 
+{var po = document.createElement("script");
+po.type = "text/javascript"; po.async = true;po.src = "https://apis.google.com/js/plusone.js";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(po, s);
+})();</script>
+
+
+<!--[if lte IE 6]>
+<link rel="stylesheet" href="http://dyv8fcgkf65im.cloudfront.net/wp-content/themes/programmerinterview/ie6.css" type="text/css" media="screen" />
+<![endif]-->
+
+<!--[if lte IE 7]>
+<link rel="stylesheet" href="http://dyv8fcgkf65im.cloudfront.net/wp-content/themes/programmerinterview/ie7.css" type="text/css" media="screen" />
+<![endif]-->
+
+  <script src="SQL:%20Inner%20vs%20Outer%20Joins_files/jquery-1.js"></script>
+
+
+
+<script>
+/*
+$.get("http://www.programmerinterview.com/wp-content/themes/programmerinterview/ajax-geo.php", function(data) {
+  
+   $('#jobboardlink').html(data);
+  
+});
+*/
+</script>
+
+
+<link rel="alternate" type="application/rss+xml" title="Programmer and Software Interview Questions and Answers » Inner vs. Outer joins Comments Feed" href="http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins/feed/">
+<link rel="stylesheet" id="contact-form-7-css" href="SQL:%20Inner%20vs%20Outer%20Joins_files/styles.css" type="text/css" media="all">
+<link rel="stylesheet" id="lightboxStyle-css" href="SQL:%20Inner%20vs%20Outer%20Joins_files/colorbox.css" type="text/css" media="screen">
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/comment-reply.js"></script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/jquery_003.js"></script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/jquery-migrate.js"></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://www.programmerinterview.com/xmlrpc.php?rsd">
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://dyv8fcgkf65im.cloudfront.net/wp-includes/wlwmanifest.xml"> 
+<link rel="prev" title="Virtual Destructors" href="http://www.programmerinterview.com/index.php/c-cplusplus/virtual-destructors/">
+<link rel="next" title="Differences between Primary and Foreign Keys" href="http://www.programmerinterview.com/index.php/database-sql/differences-between-primary-and-foreign-keys/">
+<link rel="canonical" href="http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins/">
+<link rel="shortlink" href="http://www.programmerinterview.com/?p=217">
+<script type="text/javascript">
+//<![CDATA[
+var _wpcf7 = { cached: 1 };
+//]]>
+</script>
+
+
+
+
+<div id="header"> 
+	<div id="logo"><a title="Programmer and Software Interview Questions and Answers" href="http://www.programmerinterview.com/"><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/logo.png" border="0"></a>
+    </div>
+
+  <div id="searchbox">
+  
+  
+  <!-- removed start form tag here -->    
+    
+    <table align="right" border="0" cellpadding="0" cellspacing="0">
+    	<tbody><tr>
+    	  <td colspan="2" align="right" height="35" valign="top">
+    	  <table border="0" cellpadding="0" cellspacing="0">
+            <tbody><tr>
+              <td width="80"><strong>Translate:</strong></td>
+              <td><div id="google_translate_element"><div style="" dir="ltr" class="skiptranslate goog-te-gadget"><div class="goog-te-gadget-simple" style="white-space: nowrap;" id=":0.targetLanguage"><img style="background-image: url(&quot;https://translate.googleapis.com/translate_static/img/te_ctrl3.gif&quot;); background-position: -65px 0px;" class="goog-te-gadget-icon" src="SQL:%20Inner%20vs%20Outer%20Joins_files/cleardot.gif"><span style="vertical-align: middle;"><a href="javascript:void(0)" class="goog-te-menu-value"><span>Select Language</span><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/cleardot.gif" height="1" width="1"><span style="border-left: 1px solid rgb(187, 187, 187);">​</span><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/cleardot.gif" height="1" width="1"><span style="color: rgb(155, 155, 155);">▼</span></a></span></div></div></div><script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+</script><script src="SQL:%20Inner%20vs%20Outer%20Joins_files/element.js"></script></td>
+            </tr>
+          </tbody></table>
+          </td>
+  	  </tr>
+    	
+    	
+    	<tr>
+    	
+<td>
+
+
+
+    	
+    	</td><td>
+    	
+    	<!--
+    	<input type="text" class="input1" name="s" value="search programmerinterview.com" onfocus="clearText(this)" onblur="replaceText(this)" />
+    	-->
+    	
+    	  	
+   <form action="http://www.programmerinterview.com/index.php/searchresults" id="cse-search-box">
+  <div>
+    <input name="cx" value="partner-pub-0462709632599026:5842759187" type="hidden">
+    <input name="cof" value="FORID:10" type="hidden">
+    <input name="ie" value="UTF-8" type="hidden">
+    <input style="background: url(&quot;http://www.google.com/cse/intl/en/images/google_custom_search_watermark.gif&quot;) no-repeat scroll left center rgb(255, 255, 255);" name="q" size="35" type="text">
+    <input name="sa" value="Search" type="submit">
+  </div>
+<input value="www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins" name="siteurl" type="hidden"><input name="ref" type="hidden"><input name="ss" type="hidden"></form>
+
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/brand"></script>
+    	
+    	
+    	
+    	</td>
+    	
+    	
+	   	
+	   	<!--
+	   	<td width="32"><input type="submit" id="submitbt" value="" /></td>
+       -->
+       
+       
+    	</tr>
+  	
+  	
+  	</tbody></table>
+  	
+<!-- removed end form tag here -->
+  
+  
+  
+  </div>
+</div>      
+
+<div style="clear:both"></div>       
+
+<!-- start Wrapper -->
+<div id="wrapper">
+
+
+
+	<div id="content-wrap">
+	
+	
+	
+	
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="1000">
+  <tbody><tr>
+    <td align="left" valign="top"><!-- start Sidebar -->
+<div id="sidebar_left"> 
+     <div id="nav">
+     	<ul><li class="page_item page-item-64"><a href="http://www.programmerinterview.com/">Home</a></li>
+<li class="page_item page-item-77 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/java-questions/">Java</a></li>
+<li class="page_item page-item-66 page_item_has_children"><a href="http://programmerinterview.com/index.php/c-cplusplus/introduction">C/C++</a></li>
+<li class="page_item page-item-69 page_item_has_children current_page_ancestor current_page_parent"><a href="http://www.programmerinterview.com/index.php/database-sql/">Databases/SQL</a></li>
+<li class="page_item page-item-1857 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/php-questions/">PHP</a></li>
+<li class="page_item page-item-2269 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/javascript/">Javascript</a></li>
+<li class="page_item page-item-71 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/data-structures/">Data Structures</a></li>
+<li class="page_item page-item-5390 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/design-pattern-questions/">Design Pattern Questions</a></li>
+<li class="page_item page-item-82 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/operating-systems/">Operating Systems</a></li>
+<li class="page_item page-item-1593 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/recursion/">Recursion</a></li>
+<li class="page_item page-item-3338 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/networking/">Networking</a></li>
+<li class="page_item page-item-3889 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/excel-interview-questions/">Excel Interview Questions</a></li>
+<li class="page_item page-item-4432 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/html5/">HTML5</a></li>
+<li class="page_item page-item-84 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/general-miscellaneous/">General/Miscellaneous</a></li>
+<li class="page_item page-item-5522 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/apache-interview-questions/">Apache Interview Questions</a></li>
+<li class="page_item page-item-87 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/non-technical-questions/">Non-Technical Questions</a></li>
+<li class="page_item page-item-89 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/interviewing-in-india/">Interviewing in India</a></li>
+<li class="page_item page-item-91 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/working-as-a-software-engineer/">Working As a Software Engineer</a></li>
+<li class="page_item page-item-521 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/job-advice/">Job Advice For Programmers</a></li>
+<li class="page_item page-item-2072 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/financial-interview-questions/">Financial Analyst Questions</a></li>
+<li class="page_item page-item-720 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/puzzles/">Puzzles</a></li>
+<li class="page_item page-item-792 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/assortment/">Assortment of Knowledge</a></li>
+<li class="page_item page-item-862 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/american-vocabulary/">American Vocabulary</a></li>
+<li class="page_item page-item-4995 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/technical-vocabulary/">Technical Vocabulary</a></li>
+<li class="page_item page-item-1017 page_item_has_children"><a href="http://www.programmerinterview.com/index.php/science-questions/">Science Questions</a></li>
+<li class="page_item page-item-751"><a href="http://www.programmerinterview.com/index.php/popup/">popup</a></li>
+<li class="page_item page-item-2189"><a href="http://www.programmerinterview.com/index.php/about/">About</a></li>
+<li class="page_item page-item-4721"><a href="http://www.programmerinterview.com/index.php/searchresults/">searchresults</a></li>
+<li class="page_item page-item-611"><a href="http://www.programmerinterview.com/index.php/newsletter-signup/">newsletter-signup</a></li>
+        </ul>
+     </div>
+
+     
+     
+    <div id="title1">
+		        Databases/SQL    </div>
+
+
+<div id="sublink">    
+	<ul>
+    <li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/introduction/" title="SQL Interview Questions">SQL Interview Questions</a>
+</li>
+<li class="page_item current_page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins/" title="Inner vs. Outer joins">Inner vs. Outer joins</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-key-definition/" title="SQL Key Definition">SQL Key Definition</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/differences-between-primary-and-foreign-keys/" title="Differences between Primary and Foreign Keys">Differences between Primary and Foreign Keys</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/natural-key-in-database/" title="Natural Key In Database">Natural Key In Database</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/simple-key-in-sql/" title="Simple key in SQL">Simple key in SQL</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/secondary-key/" title="Secondary Key">Secondary Key</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/superkey-example/" title="Superkey Example">Superkey Example</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/what-is-referential-integrity/" title="What is Referential Integrity">What is Referential Integrity</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/having-vs-where-clause/" title="Having vs. Where clause">Having vs. Where clause</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/what-is-an-index/" title="How do database indexes work?">How do database indexes work?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/what-is-a-self-join/" title="What is a self join?">What is a self join?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/retrieve-unique-rows-with-distinct/" title="Example of DISTINCT in SQL">Example of DISTINCT in SQL</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/retrieve-unique-rows-without-distinct/" title="Retrieve unique rows without DISTINCT">Retrieve unique rows without DISTINCT</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/practice-interview-question-1/" title="Practice Interview Question 1">Practice Interview Question 1</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/practice-interview-question-1-continued/" title="Practice Interview Question 1 continued">Practice Interview Question 1 continued</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/practice-interview-question-1-continued-2/" title="Practice Interview Question 1 continued">Practice Interview Question 1 continued</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/practice-interview-question-2/" title="Practice Interview Question 2">Practice Interview Question 2</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/practice-interview-question-2-continued/" title="Practice Interview Question 2 continued">Practice Interview Question 2 continued</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/advanced-sql-interview-questions-and-answers/" title="Advanced SQL Interview Questions and Answers">Advanced SQL Interview Questions and Answers</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/advanced-sql-interview-questions-continued-part-2/" title="Advanced SQL Interview Questions and Answers Part 2">Advanced SQL Interview Questions and Answers Part 2</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/data-mining-vs-warehousing/" title="Data Mining vs. Data Warehousing">Data Mining vs. Data Warehousing</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/ternary-three-valued-logic-in-sql/" title="Ternary/Three-valued Logic in SQL">Ternary/Three-valued Logic in SQL</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/find-maximum-value-without-using-aggregate/" title="Find Maximum Value Without Using Aggregate">Find Maximum Value Without Using Aggregate</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-injection-example/" title="SQL Injection Example and Tutorial">SQL Injection Example and Tutorial</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-injection-prevention/" title="SQL Injection Prevention">SQL Injection Prevention</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/example-of-prepared-statements-and-sql-injection-prevention/" title="Prepared Statement Example">Prepared Statement Example</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/parameterized-queries-vs-prepared-statements/" title="Parameterized Queries vs Prepared Statements">Parameterized Queries vs Prepared Statements</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/blind-sql-injection/" title="Blind SQL Injection Example">Blind SQL Injection Example</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/difference-between-a-left-outer-join-and-right-outer-join/" title="Difference between a left outer join and right outer join?">Difference between a left outer join and right outer join?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/difference-between-a-full-join-and-an-inner-join/" title="Difference between a full join and an inner join?">Difference between a full join and an inner join?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/difference-between-a-left-join-and-a-left-outer-join/" title="Difference between a left join and a left outer join?">Difference between a left join and a left outer join?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-having-vs-group-by/" title="SQL: Having vs Group By">SQL: Having vs Group By</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-group-by-with-multiple-columns/" title="SQL: Group By with multiple columns">SQL: Group By with multiple columns</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-select-distinct-and-order-by/" title="SQL – Select Distinct and Order By">SQL – Select Distinct and Order By</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-order-by-default-sort-order/" title="SQL – Order By default sort order">SQL – Order By default sort order</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/derived-table-vs-subquery/" title="Derived table vs subquery">Derived table vs subquery</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/correlated-vs-uncorrelated-subquery/" title="Correlated vs Uncorrelated Subquery">Correlated vs Uncorrelated Subquery</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/find-nth-highest-salary-sql/" title="Find nth highest salary – SQL">Find nth highest salary – SQL</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/cardinality-in-sql/" title="Cardinality in SQL">Cardinality in SQL</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/selectivity-in-sql-databases/" title="Selectivity in SQL Databases">Selectivity in SQL Databases</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/cardinality-versus-selectivity/" title="Cardinality versus Selectivity">Cardinality versus Selectivity</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/clustered-vs-non-clustered-index/" title="Clustered vs. Non Clustered Index">Clustered vs. Non Clustered Index</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/page-versus-block/" title="Page versus block">Page versus block</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/database-locking/" title="Database Locking">Database Locking</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/lock-escalation/" title="Lock Escalation">Lock Escalation</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/database-deadlock/" title="Database Deadlock Example">Database Deadlock Example</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/what-is-a-database-transaction/" title="What is a database transaction?">What is a database transaction?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-server-transaction/" title="SQL Server Transaction">SQL Server Transaction</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/oracle-transaction/" title="Oracle Transaction">Oracle Transaction</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/mysql-transaction/" title="MySQL Transaction">MySQL Transaction</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/db2-transaction/" title="DB2 Transaction">DB2 Transaction</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/concurrent-update-problem/" title="Concurrent Update Problem">Concurrent Update Problem</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/how-to-tune-database-performance/" title="How to Tune Database Performance">How to Tune Database Performance</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-full-table-scan/" title="Database Full Table Scan">Database Full Table Scan</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/what-is-cost-based-optimization/" title="What is cost based optimization?">What is cost based optimization?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/how-to-tune-sql-queries-2/" title="How to tune SQL queries">How to tune SQL queries</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-index-performance/" title="SQL Index Performance">SQL Index Performance</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/what-is-a-bitmap-index/" title="What is a bitmap index?">What is a bitmap index?</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/oracle-indexes-examples/" title="Oracle Indexes Examples">Oracle Indexes Examples</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/system-privileges-vs-object-privileges/" title="System privileges vs. object privileges">System privileges vs. object privileges</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-grant/" title="SQL Grant">SQL Grant</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-revoke/" title="SQL Revoke">SQL Revoke</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-create-user/" title="SQL Create User">SQL Create User</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/database-roles/" title="Database Roles">Database Roles</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-case-statement/" title="SQL CASE Statement">SQL CASE Statement</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-searched-case-expression/" title="SQL Searched CASE Statement">SQL Searched CASE Statement</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/sql-inline-view/" title="SQL Inline View">SQL Inline View</a>
+</li>
+<li class="page_item"><a href="http://www.programmerinterview.com/index.php/database-sql/rank-versus-dense_rank/" title="RANK() versus DENSE_RANK()">RANK() versus DENSE_RANK()</a>
+</li>
+</ul></div>
+
+<div id="subscribe">
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="207">
+<tbody><tr>
+  <td align="right" height="45" valign="bottom">&nbsp;</td>
+</tr>
+<tr>
+	<td align="center" height="140" valign="top">
+
+<div class="wpcf7" id="wpcf7-f1-t1-o1"><form action="/index.php/database-sql/inner-vs-outer-joins/#wpcf7-f1-t1-o1" method="post" class="wpcf7-form">
+<div style="display: none;">
+<input name="_wpcf7" value="1" type="hidden">
+<input name="_wpcf7_version" value="2.4.3" type="hidden">
+<input name="_wpcf7_unit_tag" value="wpcf7-f1-t1-o1" type="hidden">
+</div>
+<table align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody><tr>
+<td align="left" valign="middle">Email</td>
+<td align="right" height="50" valign="middle"><span class="wpcf7-form-control-wrap Email"><input name="Email" class="wpcf7-text wpcf7-validates-as-email wpcf7-validates-as-required email_box" size="40" type="text"></span></td>
+</tr>
+<tr>
+<td align="left" valign="middle">Country</td>
+<td align="right" valign="bottom"><span class="wpcf7-form-control-wrap Country"><select name="Country" class="wpcf7-select country_box"><option selected="selected" value="United States">United States</option><option value="India">India</option><option value="Canada">Canada</option><option value="United Kingdom">United Kingdom</option><option value="Pakistan">Pakistan</option><option value="Germany">Germany</option><option value="Argentina">Argentina</option><option value="Armenia">Armenia</option><option value="Aruba">Aruba</option><option value="Australia">Australia</option><option value="Austria">Austria</option><option value="Bangladesh">Bangladesh</option><option value="Barbados">Barbados</option><option value="Belarus">Belarus</option><option value="Belgium">Belgium</option><option value="Belize">Belize</option><option value="Bhutan">Bhutan</option><option value="Bolivia">Bolivia</option><option value="Brazil">Brazil</option><option value="Bulgaria">Bulgaria</option><option value="Chile">Chile</option><option value="China">China</option><option value="Colombia">Colombia</option><option value="Congo">Congo</option><option value="Costa Rica">Costa Rica</option><option value="Croatia">Croatia</option><option value="Cuba">Cuba</option><option value="Czech Republic">Czech Republic</option><option value="Denmark">Denmark</option><option value="Djibouti">Djibouti</option><option value="Dominica">Dominica</option><option value="Dominican Republic">Dominican Republic</option><option value="Ecuador">Ecuador</option><option value="Egypt">Egypt</option><option value="Fiji">Fiji</option><option value="Finland">Finland</option><option value="France">France</option><option value="Honduras">Honduras</option><option value="Hong Kong">Hong Kong</option><option value="Hungary">Hungary</option><option value="Iceland">Iceland</option><option value="India">India</option><option value="Indonesia">Indonesia</option><option value="Iran">Iran</option><option value="Iraq">Iraq</option><option value="Ireland">Ireland</option><option value="Israel">Israel</option><option value="Italy">Italy</option><option value="Jamaica">Jamaica</option><option value="Japan">Japan</option><option value="Jordan">Jordan</option><option value="Kazakhstan">Kazakhstan</option><option value="Kenya">Kenya</option><option value="Kiribati">Kiribati</option><option value="Kuwait">Kuwait</option><option value="Kyrgyzstan">Kyrgyzstan</option><option value="Laos">Laos</option><option value="Latvia">Latvia</option><option value="Lebanon">Lebanon</option><option value="Madagascar">Madagascar</option><option value="Malawi">Malawi</option><option value="Malaysia">Malaysia</option><option value="Maldives">Maldives</option><option value="Mali">Mali</option><option value="Malta">Malta</option><option value="Marshall Islands">Marshall Islands</option><option value="Martinique">Martinique</option><option value="Mauritania">Mauritania</option><option value="Mauritius">Mauritius</option><option value="Mayotte">Mayotte</option><option value="Mexico">Mexico</option><option value="Morocco">Morocco</option><option value="Mozambique">Mozambique</option><option value="Myanmar">Myanmar</option><option value="Namibia">Namibia</option><option value="Nauru">Nauru</option><option value="Nepal">Nepal</option><option value="Netherlands">Netherlands</option><option value="Nicaragua">Nicaragua</option><option value="Niger">Niger</option><option value="Nigeria">Nigeria</option><option value="Norway">Norway</option><option value="Oman">Oman</option><option value="Pakistan">Pakistan</option><option value="Panama">Panama</option><option value="Papua New Guinea">Papua New Guinea</option><option value="Paraguay">Paraguay</option><option value="Peru">Peru</option><option value="Philippines">Philippines</option><option value="Poland">Poland</option><option value="Portugal">Portugal</option><option value="Puerto Rico">Puerto Rico</option><option value="Qatar">Qatar</option><option value="Romania">Romania</option><option value="Russian Federation">Russian Federation</option><option value="Rwanda">Rwanda</option><option value="Saint Helena">Saint Helena</option><option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option><option value="Saint Lucia">Saint Lucia</option><option value="Saint Pierre and Miquelon">Saint Pierre and Miquelon</option><option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option><option value="Samoa">Samoa</option><option value="San Marino">San Marino</option><option value="Sao Tome and Principe">Sao Tome and Principe</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Senegal">Senegal</option><option value="Serbia">Serbia</option><option value="Singapore">Singapore</option><option value="Slovakia">Slovakia</option><option value="Slovenia">Slovenia</option><option value="Solomon Islands">Solomon Islands</option><option value="Somalia">Somalia</option><option value="South Africa">South Africa</option><option value="South Georgia">South Georgia</option><option value="South Korea">South Korea</option><option value="Spain">Spain</option><option value="Sri Lanka">Sri Lanka</option><option value="Swaziland">Swaziland</option><option value="Sweden">Sweden</option><option value="Switzerland">Switzerland</option></select></span></td>
+</tr>
+<tr>
+<td colspan="2" align="right" height="50" valign="bottom"><input value=" " class="wpcf7-submit subscribebt" type="submit"><img class="ajax-loader" style="visibility: hidden;" alt="Sending ..." src="SQL:%20Inner%20vs%20Outer%20Joins_files/ajax-loader.gif"></td>
+</tr>
+</tbody></table>
+<div class="wpcf7-response-output wpcf7-display-none"></div></form></div>	</td>
+</tr>
+</tbody></table> 
+</div>
+
+<div id="facebook">                    
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="230">
+  <tbody><tr>
+    <td height="30">&nbsp;</td>
+  </tr>
+  <tr>
+    <td align="center"><iframe src="SQL:%20Inner%20vs%20Outer%20Joins_files/likebox.htm" style="border:none; overflow:hidden; width:230px; height:70px;" allowtransparency="true" frameborder="0" scrolling="no"></iframe></td>
+  </tr>
+</tbody></table>
+</div>
+	<div id="sidebar_jobboard"> 
+	<a title="Job Board" href="http://www.programmerinterview.com/jobs" target="_blank"><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/jb-logo.gif" border="0"></a>
+	</div>
+</div>
+<!-- end Sidebar --></td>  <!-- width: 241 px + left padding of 3px-->
+    <td align="left" valign="top"><table border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tbody><tr>
+        <td colspan="2" align="left" height="118" valign="top"><div style="float:right;">
+
+<br>
+
+
+
+<br>
+<div id="adsense2">
+<script type="text/javascript"><!--
+google_ad_client = "pub-0462709632599026";
+google_ad_slot = "9026067703";
+google_ad_width = 728;
+google_ad_height = 90;
+//-->
+</script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/show_ads.js">
+</script></div>
+<script type="text/javascript">
+
+/*
+Varoon: this function tests out the ad at top to see if it's displaying
+and not blocked...if it's blocked it displays a banner ad for the job board
+instead...
+
+*/
+
+function TestMyAd() {
+
+var x = jQuery('#adsense2').height();
+
+if (x==0)
+{
+
+document.write('<a href="http://www.programmerinterview.com/jobs"><img src="http://programmerinterview.com/images/JobboardTopBanner.jpg"></a>');
+
+}
+
+//document.write('<g:plus href="https://plus.google.com/117534044981344901640" rel="author" width="720" height="90"></g:plus>');
+
+}
+
+
+TestMyAd();
+
+
+</script><a href="http://www.programmerinterview.com/jobs"><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/JobboardTopBanner.jpg"></a></div></td>
+      <!-- width: 728 px -->
+      
+      </tr>
+      <tr>
+        <td align="left" valign="top"><div id="content">  <!-- width: 566px, padding: 30px all around -->
+        
+				
+        <div class="entry" id="post-217">
+            <div class="post">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tbody><tr>
+        <td><h1>In SQL, what’s the difference between an inner and outer join? </h1></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>
+
+<p> 
+</p><table align="left" border="0" cellpadding="10" cellspacing="0"> 
+<tbody><tr> 
+<td> 
+<div id="adsensetextimage">
+
+
+<script type="text/javascript"><!--
+google_ad_client = "pub-0462709632599026";
+/* 300x250, created 5/12/11 */
+google_ad_slot = "9186107679";
+google_ad_width = 300;
+google_ad_height = 250;
+//-->
+</script>
+
+
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/show_ads.js">
+</script>
+
+
+</div>
+
+<script type="text/javascript">
+function TestPagex()
+{
+
+var x = jQuery('#adsensetextimage').height();
+
+//Ads are blocked..show Facebook instead...
+if (x==0)
+{
+
+document.write('<div class="fb-like-box" data-href="http://www.facebook.com/pages/Programmer-Interview/120896424636091" data-width="300" data-height="270" data-show-faces="true" data-stream="false" data-header="false"></div>');
+
+}
+
+} 
+
+TestPagex();
+
+</script><div fb-iframe-plugin-query="app_id=&amp;header=false&amp;height=270&amp;href=http%3A%2F%2Fwww.facebook.com%2Fpages%2FProgrammer-Interview%2F120896424636091&amp;locale=en_US&amp;sdk=joey&amp;show_faces=true&amp;stream=false&amp;width=300" fb-xfbml-state="rendered" class="fb-like-box fb_iframe_widget" data-href="http://www.facebook.com/pages/Programmer-Interview/120896424636091" data-width="300" data-height="270" data-show-faces="true" data-stream="false" data-header="false"><span style="vertical-align: top; width: 0px; height: 0px;"><iframe src="SQL:%20Inner%20vs%20Outer%20Joins_files/like_box.htm" style="border: medium none; visibility: visible; width: 0px; height: 0px;" title="fb:like_box Facebook Social Plugin" allowtransparency="true" name="f3c98eabc2316f4" frameborder="0" height="270px" scrolling="no" width="300px"></iframe></span></div></td> 
+</tr> 
+</tbody></table>
+<p></p>
+<p>Joins are used to combine the data from two tables, with the result 
+being a new, temporary table.  The temporary table is created based on 
+column(s) that the two tables share, which represent meaningful 
+column(s) of comparison.  The goal is to extract meaningful data from 
+the resulting temporary table.  Joins are performed based on something 
+called a predicate, which specifies the condition to use in order to 
+perform a join.  A join can be either an inner join or an outer join, 
+depending on how one wants the resulting table to look.</p>
+          <p> It is best to illustrate the differences between inner and
+ outer joins by use of an example.  Here we have 2 tables that    we 
+will use for our example:</p>
+          <table align="center" border="0" cellpadding="3" cellspacing="0" width="500">
+            <tbody><tr>
+              <td align="center" valign="top" width="250">Employee</td>
+              <td align="center" valign="top">Location</td>
+            </tr>
+            <tr>
+              <td align="center" valign="top"><table border="1" bordercolor="#666666" cellpadding="3" cellspacing="0">
+                <tbody><tr>
+                  <td>EmpID </td>
+                  <td> EmpName </td>
+                </tr>
+                <tr>
+                  <td> 13 </td>
+                  <td> Jason </td>
+                </tr>
+                <tr>
+                  <td> 8 </td>
+                  <td> Alex </td>
+                </tr>
+                <tr>
+                  <td> 3 </td>
+                  <td> Ram </td>
+                </tr>
+                <tr>
+                  <td> 17 </td>
+                  <td> Babu </td>
+                </tr>
+                <tr>
+                  <td> 25 </td>
+                  <td> Johnson</td>
+                </tr>
+                
+              </tbody></table></td>
+              <td align="center" valign="top"><table border="1" bordercolor="#666666" cellpadding="3" cellspacing="0">
+                <tbody><tr>
+                  <td>EmpID </td>
+                  <td> EmpLoc </td>
+                </tr>
+                <tr>
+                  <td> 13 </td>
+                  <td> San Jose </td>
+                </tr>
+                <tr>
+                  <td> 8 </td>
+                  <td> Los Angeles </td>
+                </tr>
+                <tr>
+                  <td> 3 </td>
+                  <td> Pune, India </td>
+                </tr>
+                <tr>
+                  <td> 17 </td>
+                  <td> Chennai, India </td>
+                </tr>
+                <tr>
+                  <td> 39 </td>
+                  <td> Bangalore, India</td>
+                </tr>
+                
+              </tbody></table></td>
+            </tr>
+          </tbody></table>          
+          <p> It’s important to note that the very last row in the Employee table <em><strong>does not</strong></em><strong></strong>
+ exist in the Employee Location table.  Also, the very last row in the 
+Employee Location table does not exist in the Employee table.  These 
+facts will prove  to be significant in the discussion that follows.</p>
+
+
+<h2>Outer Joins</h2>
+
+          <p> Let’s start the explanation with outer joins.  Outer joins
+ can be be   further divided into left outer joins, right outer joins, 
+and full outer  joins.  Here is what the SQL for a left outer join would
+ look like,   using the tables above:</p>
+          <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tbody><tr>
+              <td><pre class="code">select * from employee left outer join location 
+on employee.empID = location.empID;
+</pre></td>
+            </tr>
+          </tbody></table>
+
+<p><a class="lbpModal cboxElement" href="http://www.programmerinterview.com/index.php/popup/">Subscribe to our newsletter for more free interview questions.</a></p>
+
+
+          <p>In this SQL we are joining on the condition that the 
+employee ID’s match in the rows tables.  So,  we will be essentially 
+combining 2 tables into 1, based on the condition that the employee ID’s
+ match.  Note that we can get rid of the "outer" in left outer join, 
+which will give us the SQL below.  This is equivalent to what  we have 
+above.</p>
+          <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tbody><tr>
+              <td><pre class="code">select * from employee left join location 
+on employee.empID = location.empID;
+</pre></td>
+            </tr>
+          </tbody></table>
+          <p>A left outer join retains all of the rows of the left 
+table, regardless   of whether there is a row that matches on the right 
+table.  The SQL above will give us the result set shown below.</p>
+          <table align="center" border="1" bordercolor="#666666" cellpadding="3" cellspacing="0">
+            <tbody><tr>
+              <td>Employee.EmpID </td>
+              <td> Employee.EmpName </td>
+              <td> Location.EmpID </td>
+              <td> Location.EmpLoc </td>
+            </tr>
+            <tr>
+              <td> 13 </td>
+              <td> Jason </td>
+              <td> 13 </td>
+              <td> San Jose </td>
+            </tr>
+            <tr>
+              <td> 8 </td>
+              <td> Alex </td>
+              <td> 8 </td>
+              <td> Los Angeles </td>
+            </tr>
+            <tr>
+              <td> 3 </td>
+              <td> Ram </td>
+              <td> 3 </td>
+              <td> Pune, India </td>
+            </tr>
+            <tr>
+              <td> 17 </td>
+              <td> Babu </td>
+              <td> 17 </td>
+              <td> Chennai, India </td>
+            </tr>
+            <tr>
+              <td> 25 </td>
+              <td> Johnson </td>
+              <td> NULL </td>
+              <td> NULL </td>
+            </tr>
+          </tbody></table>
+
+<h2>The Join Predicate – a geeky term you should know</h2>
+
+<p> 
+</p><table align="left" border="0" cellpadding="10" cellspacing="0"> 
+<tbody><tr> 
+<td> 
+<div id="adsense1">
+<script type="text/javascript"><!--
+google_ad_client = "pub-0462709632599026";
+google_ad_slot = "1710660711";
+google_ad_width = 300;
+google_ad_height = 250;
+//-->
+</script>
+
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/show_ads.js">
+</script>
+
+</div>
+
+<script type="text/javascript">
+
+function TestMe() {
+
+var x = jQuery('#adsense1').height();
+
+//Ads are blocked..show Facebook instead...
+if (x==0)
+{
+
+<table width="264" border="0" align="center" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="267" align="center" valign="top" bgcolor="#7ebc00"><table width="100%" border="0" cellspacing="1" cellpadding="0">
+      <tr>
+        <td height="230" align="center" valign="middle" bgcolor="#ffffff">
+        
+        <!-- Varoon: this table controls width of the grey area -->
+        
+        <table width="235" border="0" cellspacing="0" cellpadding="0" style="margin-bottom:5px;">
+ 		 <tr>
+            <td align="center" valign="top">
+            
+            <a
+            href= "http://programmerinterview.com/jobs/"  />
+            
+            <img border="0" src="http://programmerinterview.com/widget-logo.png" width="190" height="59" />
+            
+            </a>
+         
+          </td>
+          
+          </tr>
+          <tr>
+          <td height="154" align="center" valign="middle" bgcolor="#f0f0f0" style="font-family:Tahoma; font-size:12px; color:#575756; line-height:16px;">
+
+
+<div style="overflow:hidden; text-overflow:ellipsis;cursor:pointer;padding-bottom: 5px;" onclick="location.href='http://programmerinterview.com/jobs/jobs/java-software-engineer-bn-com-nook/';">
+
+<a style = "font-family:Tahoma; color:#37a643; font-size:12px;line-height:16px;text-decoration:none; text-overflow:ellipsis" href= "http://programmerinterview.com/jobs/jobs/java-software-engineer-bn-com-nook/ ">Java Software Engineer -</a>
+
+<br />
+<strong>Barnes and Noble</strong>
+<br />
+ 				
+New York, New York
+
+</div>
+
+
+<div style="overflow:hidden; text-overflow:ellipsis;cursor:pointer;padding-bottom: 5px;" onclick="location.href='http://programmerinterview.com/jobs/jobs/front-end-developer/';">
+
+<b></b><a style = "font-family:Tahoma; color:#37a643; font-size:12px;line-height:16px;text-decoration:none; text-overflow:ellipsis" href= "http://programmerinterview.com/jobs/jobs/front-end-developer/ "><b>Front-End Developer -</b></a></b>
+
+<br />
+<strong>Westwerk Design</strong>
+<br />
+ 				
+Minneapolis, Minnesota
+
+</div>
+
+
+
+
+<div style="overflow:hidden; text-overflow:ellipsis;cursor:pointer;padding-bottom: 5px;" onclick="location.href='http://programmerinterview.com/jobs/jobs/software-engineer-javacloud/';">
+
+<a style = "font-family:Tahoma; color:#37a643; font-size:12px;line-height:16px;text-decoration:none; text-overflow:ellipsis" href= "http://programmerinterview.com/jobs/jobs/software-engineer-javacloud/ ">Software Engineer Java/Cloud -</a>
+
+<br />
+<strong>Paypal</strong>
+<br />
+ 				
+Austin, Texas
+
+</div>
+
+         </td>
+         </tr>
+        </table>
+        </td>
+      </tr>
+      
+      
+      <tr>
+        <td height="27" align="left" valign="middle" style="text-align:center; font-family:Tahoma; font-size:15px; color:#FFFFFF; text-decoration:none; margin-top:"><span style=" font-weight:bold;">
+        
+        <a href="http://programmerinterview.com/jobs/submit"  style="font-family:Tahoma; font-size:19px; color:#FFFFFF; text-decoration:none;">Hiring?</span>
+        
+        <span style="font-family:Tahoma; font-size:12px; color:#FFFFFF; text-decoration:none;"> Post your job! &gt;&gt;</a></span>&nbsp;&nbsp;
+        
+        
+        <a href="http://www.programmerinterview.com/jobs/wp-login.php" style="text-decoration:none;" >
+        <span style="font-family:Tahoma; font-size:9px; color:#FFFFFF; text-decoration:none;">Post Resume&gt;&gt;</span>
+        </a>
+        
+        </td>
+        
+    
+      </tr>
+      
+      
+    </table></td>
+  </tr>
+</table>
+
+
+
+
+/*  Varoon: this was for the facebook like box:*/
+
+/*document.write('<div class="fb-like-box" data-href="http://www.facebook.com/pages/Programmer-Interview/120896424636091" data-width="300" data-height="270" data-show-faces="true" data-stream="false" data-header="false"></div>');
+*/
+}
+/*SHOULD DISCUSS WHY GETELEMENTBYID DOESN'T WORK, and how i had to change the above
+to use jQuery instead of using the $(..because Firebug was complaining and it's a wordpress
+thing, maybe create article on how to block Adblock in wordpress!!
+var x = document.getElementById("adsense1").style.height;
+alert(x);
+if (document.getElementById("adsense1").style.height == "")
+{ 
+alert("You are blocking my beautiful adverts!\nFear my near-limitless wrath");   
+}
+*/
+}
+
+TestMe();
+
+</script>
+
+
+
+
+
+</td> 
+</tr> 
+</tbody></table>
+<p></p>
+
+          <p> Earlier we had mentioned something called a join 
+predicate.  In the SQL above, the join  predicate is "on employee.empID =
+ location.empID".  This is the heart of any type of join, because it 
+determines what common column between the 2 tables will be used to 
+"join" the 2 tables.  As you can see from the result set, all of the 
+rows from the left table are returned when  we do a left outer join.  
+The last row of the Employee table (which  contains the "Johson" entry) 
+is displayed in the results even though  there is no matching row in the
+ Location table.  As you can see, the non-matching  columns in the last 
+row are filled with a "NULL".  So, we have "NULL" as the entry wherever 
+ there is no match.</p>
+          <p> A right outer join is pretty much the same thing as a left
+ outer join, except that the rows that  are retained are from the right 
+table.  This is what the SQL looks like:</p>
+          <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tbody><tr>
+              <td><pre class="code">select * from employee right outer join location 
+on employee.empID = location.empID;
+
+// taking out the "outer", this also works:
+
+select * from employee right join location 
+on employee.empID = location.empID;
+</pre></td>
+            </tr>
+          </tbody></table>
+          <p>Using the tables presented above, we can show what the result set of a right outer join would look like:</p>
+          <table align="center" border="1" bordercolor="#666666" cellpadding="3" cellspacing="0">
+            <tbody><tr>
+              <td>Employee.EmpID </td>
+              <td> Employee.EmpName </td>
+              <td> Location.EmpID </td>
+              <td> Location.EmpLoc </td>
+            </tr>
+            <tr>
+              <td> 13 </td>
+              <td> Jason </td>
+              <td> 13 </td>
+              <td> San Jose </td>
+            </tr>
+            <tr>
+              <td> 8 </td>
+              <td> Alex </td>
+              <td> 8 </td>
+              <td> Los Angeles </td>
+            </tr>
+            <tr>
+              <td> 3 </td>
+              <td> Ram </td>
+              <td> 3 </td>
+              <td> Pune, India </td>
+            </tr>
+            <tr>
+              <td> 17 </td>
+              <td> Babu </td>
+              <td> 17 </td>
+              <td> Chennai, India </td>
+            </tr>
+            <tr>
+              <td> NULL </td>
+              <td> NULL </td>
+              <td> 39 </td>
+              <td> Bangalore, India </td>
+            </tr>
+          </tbody></table>
+          <p> We can see that the last row returned in the result set 
+contains the row that was in the Location table, but not in the   
+Employee table (the "Bangalore, India" entry).  Because there is no 
+matching row in the Employee table that has  an employee ID of "39", we 
+have NULL’s in the result set for the Employee columns.</p>
+
+
+
+<h2>Inner Joins</h2>
+
+          <p> Now that we’ve gone over outer joins, we can contrast 
+those with the inner join.  The difference between  an inner join and an
+ outer join is that an inner join will return <em><strong>only</strong></em><strong></strong>
+ the rows that actually match based on the  join predicate.  Once again,
+ this is best illustrated via an example.           Here’s what the SQL 
+for an inner join will look like:</p>
+          <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tbody><tr>
+              <td><pre class="code">select * from employee inner join location on 
+employee.empID = location.empID
+</pre></td>
+            </tr>
+          </tbody></table>
+          <p>This can also be written as: </p>
+          <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tbody><tr>
+              <td><pre class="code">select * from employee, location
+where employee.empID = location.empID
+              </pre></td>
+            </tr>
+          </tbody></table>
+          <p>Now, here is what the result of running that SQL would look like: </p>
+          <table align="center" border="1" bordercolor="#666666" cellpadding="3" cellspacing="0">
+            <tbody><tr>
+              <td>Employee.EmpID </td>
+              <td> Employee.EmpName </td>
+              <td> Location.EmpID </td>
+              <td> Location.EmpLoc </td>
+            </tr>
+            <tr>
+              <td> 13 </td>
+              <td> Jason </td>
+              <td> 13 </td>
+              <td> San Jose </td>
+            </tr>
+            <tr>
+              <td> 8 </td>
+              <td> Alex </td>
+              <td> 8 </td>
+              <td> Los Angeles </td>
+            </tr>
+            <tr>
+              <td> 3 </td>
+              <td> Ram </td>
+              <td> 3 </td>
+              <td> Pune, India </td>
+            </tr>
+            <tr>
+              <td> 17 </td>
+              <td> Babu </td>
+              <td> 17 </td>
+              <td> Chennai, India </td>
+            </tr>
+          </tbody></table>
+      <h2>Inner vs Outer Joins</h2>
+          <p> We can see that an inner join will only return rows in 
+which there is a match based on the join predicate.  In this case, what 
+that means is anytime the Employee and Location table share an Employee 
+ID, a row  will be generated in the results to show the match.  Looking 
+at the original tables, one can see that  those Employee ID’s that are 
+shared by those tables are displayed in the results.  But, with a left 
+or right <i>outer</i> join, the result set will retain all of the rows from either the left or right table.</p>
+</td>
+      </tr>
+    </tbody></table>
+
+<p>
+</p><div style="text-align:center">
+
+<div align="center">
+
+<script id="mNCC" language="javascript">  medianet_width='300';  medianet_height= '250';  medianet_crid='415162901';  </script>  <script id="mNSC" src="SQL:%20Inner%20vs%20Outer%20Joins_files/nmedianet.js" language="javascript"></script> 
+
+</div>
+
+
+</div>
+<p></p>
+
+                            </div>
+        </div>
+		
+		
+    
+
+<div style="text-align:center"><script async="" src="SQL:%20Inner%20vs%20Outer%20Joins_files/adsbygoogle.js"></script>
+<!-- 300x250-createdNov23-2013 -->
+<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-0462709632599026" data-ad-slot="6614689184"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!--
+<iframe src="http://rcm.amazon.com/e/cm?t=prograinterv-20&o=1&p=12&l=ur1&category=holdeals&banner=1ZKNA50KF9F91E0PY1G2&f=ifr" width="300" height="250" scrolling="no" border="0" marginwidth="0" style="border:none;" frameborder="0"></iframe>
+-->
+
+
+<!--
+<p id="jobboardlink" style="background:#9AFF9A; font-family: calibri,tahoma,arial,sans-serif; font-size: 15px; font-weight: bold;">
+
+</p>
+-->
+
+<!--
+<a href="http://www.programmerinterview.com/jobs"><img src="http://programmerinterview.com/images/JobboardCTA560x70.JPG"></a>
+-->
+
+
+<p style="background:#9AFF9A; font-family: calibri,tahoma,arial,sans-serif; font-size: 15px; font-weight: bold;">
+<a href="http://www.programmerinterview.com/jobs">Hiring?  Job Hunting? Post a JOB or your RESUME on our JOB BOARD &gt;&gt;</a>
+</p>
+<!--
+<p style="background:#9AFF9A; font-family: calibri,tahoma,arial,sans-serif; font-size: 15px; font-weight: bold;">
+<a href="http://programmerinterview.com/index.php/forum">Ask/Answer questions on our FORUM >></a>
+</p>
+-->
+
+<!--
+<p style="background:#9AFF9A; font-family: calibri,tahoma,arial,sans-serif; font-size: 15px; font-weight: bold;">
+<a href=" http://www.programmerinterview.com/index.php/write-for-us">Write an article for ProgrammerInterview.com!! >></a>
+</p>
+-->
+
+
+<p><a class="lbpModal cboxElement" href="http://www.programmerinterview.com/index.php/popup/">Subscribe to our newsletter for more free interview questions.</a></p>
+
+<a href="https://twitter.com/programmerintvw" class="twitter-follow-button" data-show-count="false" data-size="large">Follow @programmerintvw</a>
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+
+<br>
+<!-- Place this tag where you want the +1 button to render. -->
+<div class="g-plusone" data-annotation="inline" data-width="350" style="text-align:center"></div>
+
+
+<script type="text/javascript">
+  (function() {
+    var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+    po.src = 'https://apis.google.com/js/plusone.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+  })();
+</script>
+<br>
+
+<!-- Place this tag where you want the badge to render -->
+<a href="https://plus.google.com/117534044981344901640?prsrc=3" rel="publisher" style="display:inline-block;text-decoration:none;color:#333;text-align:center;font:13px/16px arial,sans-serif;white-space:nowrap;"><span style="display:inline-block;font-weight:bold;vertical-align:top;margin-right:5px;margin-top:8px;">FOLLOW Varoon Sahgal, Author of ProgrammerInterview</span><span style="display:inline-block;vertical-align:top;margin-right:15px;margin-top:8px;">on</span><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/gplus-32.png" alt="" style="border:0;width:32px;height:32px;"></a>
+
+</div>
+
+<div style="padding:20px 0px;">
+
+
+<div class="nav-previous"><i>
+<a href="http://www.programmerinterview.com/index.php/database-sql/introduction/" title="SQL Interview Questions">« Previous </a></i>
+</div>
+
+
+<div class="nav-next"><i>
+<a href="http://www.programmerinterview.com/index.php/database-sql/sql-key-definition/" title="SQL Key Definition">Next »</a></i>
+</div>
+ 
+</div>
+
+         
+        
+
+<div id="disqus_thread"><iframe verticalscrolling="no" horizontalscrolling="no" src="SQL:%20Inner%20vs%20Outer%20Joins_files/a.htm" style="width: 100% ! important; border: medium none ! important; overflow: hidden ! important; height: 2810px ! important;" role="complementary" allowtransparency="true" data-disqus-uid="2" id="dsq-2" frameborder="0" scrolling="no" width="100%"></iframe><iframe style="width: 555px ! important; border: medium none ! important; overflow: hidden ! important; top: 0px ! important; min-width: 555px ! important; max-width: 555px ! important; position: fixed ! important; height: 30px ! important; min-height: 30px ! important; max-height: 30px ! important; display: none ! important;" role="alert" allowtransparency="true" data-disqus-uid="indicator-north" id="dsq-indicator-north" frameborder="0" scrolling="no"></iframe><iframe style="width: 555px ! important; border: medium none ! important; overflow: hidden ! important; bottom: 0px ! important; min-width: 555px ! important; max-width: 555px ! important; position: fixed ! important; height: 30px ! important; min-height: 30px ! important; max-height: 30px ! important; display: none ! important;" role="alert" allowtransparency="true" data-disqus-uid="indicator-south" id="dsq-indicator-south" frameborder="0" scrolling="no"></iframe></div>
+
+<script type="text/javascript">
+/* <![CDATA[ */
+    var disqus_url = 'http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins/';
+    var disqus_identifier = '217 http://programmerinterview.com/wordpress/';
+    var disqus_container_id = 'disqus_thread';
+    var disqus_domain = 'disqus.com';
+    var disqus_shortname = 'programmerinterview';
+    var disqus_title = "Inner vs. Outer joins";
+        var disqus_config = function () {
+        var config = this; // Access to the config object
+        config.language = '';
+
+        /*
+           All currently supported events:
+            * preData — fires just before we request for initial data
+            * preInit - fires after we get initial data but before we load any dependencies
+            * onInit  - fires when all dependencies are resolved but before dtpl template is rendered
+            * afterRender - fires when template is rendered but before we show it
+            * onReady - everything is done
+         */
+
+        config.callbacks.preData.push(function() {
+            // clear out the container (its filled for SEO/legacy purposes)
+            document.getElementById(disqus_container_id).innerHTML = '';
+        });
+                config.callbacks.onReady.push(function() {
+            // sync comments in the background so we don't block the page
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = '?cf_action=sync_comments&post_id=217';
+
+            var firstScript = document.getElementsByTagName( "script" )[0];
+            firstScript.parentNode.insertBefore(script, firstScript);
+        });
+                    };
+/* ]]> */
+</script>
+
+<script type="text/javascript">
+/* <![CDATA[ */
+    var DsqLocal = {
+        'trackbacks': [
+        ],
+        'trackback_url': "http:\/\/www.programmerinterview.com\/index.php\/database-sql\/inner-vs-outer-joins\/trackback\/"    };
+/* ]]> */
+</script>
+
+<script type="text/javascript">
+/* <![CDATA[ */
+(function() {
+    var dsq = document.createElement('script'); dsq.type = 'text/javascript';
+    dsq.async = true;
+    dsq.src = '//' + disqus_shortname + '.' + 'disqus.com' + '/embed.js?pname=wordpress&pver=2.74';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+})();
+/* ]]> */
+</script>
+        
+
+        
+    
+    </div></td>
+        <td align="right" valign="middle"><!-- start Sidebar -->
+<div id="sidebar_right"> 
+	<div style="float:right; padding-left:1px;text-align:left; font-size:16px;"><div id="adsense3">
+
+<script type="text/javascript"><!--
+google_ad_client = "ca-pub-0462709632599026";
+/* vertical-right-banner-160x600 */
+google_ad_slot = "7990205324";
+google_ad_width = 160;
+google_ad_height = 600;
+//-->
+</script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/show_ads.js">
+</script>
+
+
+<br>
+<br>
+		
+</div>
+
+
+<script type="text/javascript">
+
+function TestMyTopAd() {
+
+var x = jQuery('#adsense3').width();
+
+//alert(x);
+
+//what is x here??
+
+//Ads are blocked because height is 0..show twitter feed...
+if (x==0)
+{
+
+document.write('<a href="http://www.programmerinterview.com/jobs"><img src="http://www.programmerinterview.com/images/JobVertical.JPG"></a>');
+
+}
+
+}
+
+TestMyTopAd();
+
+</script><a href="http://www.programmerinterview.com/jobs"><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/JobVertical.JPG"></a></div>
+</div>
+<!-- end Sidebar --></td> <!-- width: 120 px -->
+      </tr>
+    </tbody></table></td>
+  </tr>
+</tbody></table>
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+<!-- End Wrapper -->
+
+<div style="clear:both"></div> 
+<div id="footer">
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="1000">
+  <tbody><tr>
+    <td align="left" height="30" valign="top">Would you like to thank <a href="http://www.programmerinterview.com/">ProgrammerInterview.com</a> for being a helpful free resource? <a href="mailto:programmerinterview@gmail.com?subject=Software%20Interview%20Questions&amp;body=">Then why not tell a friend about us</a>, or <b>simply add a link to this page from your webpage</b> using
+    the HTML below.</td>
+    <td style="padding-right:5px;" align="right" valign="top" width="150"><!-- AddThis Button BEGIN -->
+    <!--
+    
+        <script type="text/javascript">var addthis_pub = "josephporter";</script>
+        <a href="http://www.addthis.com/bookmark.php" onmouseover="return addthis_open(this, '', '[URL]', '[TITLE]')" onmouseout="addthis_close()" onclick="return addthis_sendto()"><img src="http://s7.addthis.com/static/btn/lg-bookmark-en.gif" width="125" height="16" border="0" alt="" /></a>
+        <script type="text/javascript" src="http://s7.addthis.com/js/152/addthis_widget.js"></script>
+    
+    -->
+    
+        <!-- AddThis Button END -->
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="left" height="40" valign="top"><table border="0" cellpadding="0" cellspacing="0" width="996">
+      <tbody><tr>
+        <td width="115">Link to this page: </td>
+        <td><input style="direction: ltr;" ondblclick="click_block=1" size="89" readonly="readonly" value="&lt;a href=&quot;http://www.programmerinterview.com/index.php/database-sql/inner-vs-outer-joins/&quot;&gt;Programmer and Software Interview Questions and AnswersSQL: Inner vs Outer Joins&lt;/a&gt;" onclick="this.focus(); this.select();"></td>
+        <td align="right" valign="top" width="290"><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/connect-t.jpg" border="0"></td>
+      </tr>
+    </tbody></table></td>
+  </tr>
+  
+  <tr>
+    <td colspan="2" align="left" height="55" valign="top"><table border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tbody><tr>
+        <td valign="middle" width="500">Please bookmark with social media, your votes are noticed and appreciated:</td>
+        <td align="left" height="40" valign="bottom"><a title="Programmer and Software Interview Questions and Answers" href="http://www.programmerinterview.com/">
+          <iframe src="SQL:%20Inner%20vs%20Outer%20Joins_files/like.htm" style="border:none; overflow:hidden; width:300px; height:30px;" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
+          </a></td>
+        </tr>
+    </tbody></table></td>
+  </tr>
+</tbody></table>
+
+ </div>
+
+
+<div id="copyright">Copyright© 2013 &nbsp;|&nbsp;<a href="http://www.programmerinterview.com/jobs">Programmer Job Board</a>&nbsp;|&nbsp;<a href="http://indiajobs.programmerinterview.com/">India Job Board for Programmers</a>&nbsp;|&nbsp; <a rel="author" href="http://www.programmerinterview.com/index.php/about/">About</a>&nbsp;|&nbsp;
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script><script src="a_data/ga.js" type="text/javascript"></script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-7135242-1");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+
+<!-- Lightbox Plus ColorBox v2.6/1.3.32 - 2013.01.24 - Message: 1-->
+<script type="text/javascript">
+jQuery(document).ready(function($){
+  $(".lbpModal").colorbox({speed:350,initialWidth:"300",initialHeight:"100",opacity:0.8,loop:false,scrolling:false,escKey:false,arrowKey:false,top:false,right:false,bottom:false,left:false});
+  $(".lbpModal").colorbox({innerWidth:"50%",innerHeight:"50%",initialWidth:"300",initialHeight:"100",opacity:0.8,iframe:true});
+});
+</script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/jquery.js"></script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/jquery_002.js"></script>
+<script type="text/javascript" src="SQL:%20Inner%20vs%20Outer%20Joins_files/scripts.js"></script>
+
+
+</div><div style="display: none;" id="cboxOverlay"></div><div id="goog-gt-tt" class="skiptranslate" dir="ltr"><div style="padding: 8px;"><div><div class="logo"><img src="SQL:%20Inner%20vs%20Outer%20Joins_files/translate-32.png" height="20" width="20"></div></div></div><div class="top" style="padding: 8px; float: left; width: 100%;"><h1 class="title gray">Original text</h1></div><div class="middle" style="padding: 8px;"><div class="original-text"></div></div><div class="bottom" style="padding: 8px;"><div class="activity-links"><span class="activity-link">Contribute a better translation</span><span class="activity-link"></span></div><div class="started-activity-container"><hr style="color: #CCC; background-color: #CCC; height: 1px; border: none;"><div class="activity-root"></div></div></div><div style="display: none;" class="status-message"></div></div><div style="display: none;" class="" id="colorbox"><div id="cboxWrapper"><div><div style="float: left;" id="cboxTopLeft"></div><div style="float: left;" id="cboxTopCenter"></div><div style="float: left;" id="cboxTopRight"></div></div><div style="clear: left;"><div style="float: left;" id="cboxMiddleLeft"></div><div style="float: left;" id="cboxContent"><div style="float: left;" id="cboxTitle"></div><div style="float: left;" id="cboxCurrent"></div><div style="float: left;" id="cboxNext"></div><div style="float: left;" id="cboxPrevious"></div><div style="float: left;" id="cboxSlideshow"></div><div style="float: left;" id="cboxClose"></div></div><div style="float: left;" id="cboxMiddleRight"></div></div><div style="clear: left;"><div style="float: left;" id="cboxBottomLeft"></div><div style="float: left;" id="cboxBottomCenter"></div><div style="float: left;" id="cboxBottomRight"></div></div></div><div style="position: absolute; width: 9999px; visibility: hidden; display: none;"></div></div><div style="position: absolute; top: -1000px; height: 1px; width: 1px;"><object id="fI0hpc4hf9k" name="fI0hpc4hf9k" type="application/x-shockwave-flash" data="SQL:%20Inner%20vs%20Outer%20Joins_files/hrs.swf" height="500" width="400"><param name="allowScriptAccess" value="always"></object></div><iframe style="visibility: visible; -moz-box-sizing: content-box; width: 186px; height: 37px; display: none;" class="goog-te-menu-frame skiptranslate" frameborder="0"></iframe></body></html>
+<!-- Performance optimized by W3 Total Cache. Learn more: http://www.w3-edge.com/wordpress-plugins/
+
+Minified using disk
+Page Caching using disk: enhanced
+Database Caching 353/358 queries in 0.239 seconds using disk
+Object Caching 2250/2276 objects using disk
+Content Delivery Network via Amazon Web Services: CloudFront: dyv8fcgkf65im.cloudfront.net
+
+ Served from: www.programmerinterview.com @ 2013-12-15 17:32:08 by W3 Total Cache -->
