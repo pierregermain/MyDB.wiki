@@ -1,27 +1,58 @@
--- Conectarse con usuario root
+#CONECTARSE CON USUARIO ROOT
+
 mysql -u root -p
--- Comprobación usuarios
+
+#COMPROBACIÓN USUARIOS
+
 use mysql
 SELECT host, user, password FROM user;
--- Show Databases
+
+#SHOW DATABASES
+
 show databases;
--- use database
+
+#USE DATABASE
+
 use <database-name>
--- show tables
+
+#SHOW TABLES
+
 show tables;
--- show columns;
+
+#SHOW COLUMNS;
+
 describe <table-name>
--- Anular command (clear)
+
+#ANULAR COMMAND (CLEAR)
+
 \c
 select * from users\c
--- Print command
+
+#PRINT COMMAND
+
 \p
 select * from users\p
--- Get Help
+
+#GET HELP
+
 \h
--- Create User:
+
+#CREATE USER:
+
 CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON databaseName . databaseTable TO 'newuser'@'localhost';
 GRANT ALL PRIVILEGES ON * . * TO 'newuser'@'localhost';
--- Reload Priv's:
+
+#Crear Contraseñas
+
+### Después de Mysql 5.7.6
+
+ALTER USER 'jeffrey'@'localhost' IDENTIFIED BY 'newPassword' PASSWORD EXPIRE NEVER;
+
+### Antes de Mysql 5.7.6
+
+SET PASSWORD FOR 'root'@'localhost' = PASSWORD('nuevaContraseña');
+
+#RELOAD PRIV'S:
+
 FLUSH PRIVILEGES;
