@@ -1,3 +1,4 @@
+```
 Manual de SQL para Oracle 9i
 Manual de referencia
 
@@ -13,15 +14,15 @@ nombre que el usuario
 DESCRIBE proveedores;
 
 - INSERT INTO proveedores(nombre, CIF)
-VALUES (‘Araja SA’,’14244223Y’);
+VALUES (â€˜Araja SAâ€™,â€™14244223Yâ€™);
 
 - SELECT * FROM USER_TABLES 
 obtiene una vista de las tablas del usuario actual.
 
-- El borrado de una tabla es irreversible, y no hay ninguna petición de confirmación,
-por lo que conviene ser muy cuidadoso con esta operación.
+- El borrado de una tabla es irreversible, y no hay ninguna peticiÃ³n de confirmaciÃ³n,
+por lo que conviene ser muy cuidadoso con esta operaciÃ³n.
 
-Sólo es posible realizar DROP TABLE si se es el propietario de la tabla o se posee el
+SÃ³lo es posible realizar DROP TABLE si se es el propietario de la tabla o se posee el
 privilegio DROP ANY TABLE
 
 *** TIPOS DE DATOS
@@ -34,36 +35,36 @@ privilegio DROP ANY TABLE
 - NVARCHAR2. Para el almacenamiento de caracteres nacionales de longitud
 variable.
 
-En todos estos tipos se indican los tamaños entre paréntesis tras el nombre del tipo. Ese
-tamaño en el caso de los tipos VARCHAR2 es obligatorio, en el caso de los tipos CHAR son
+En todos estos tipos se indican los tamaÃ±os entre parÃ©ntesis tras el nombre del tipo. Ese
+tamaÃ±o en el caso de los tipos VARCHAR2 es obligatorio, en el caso de los tipos CHAR son
 opcionales (de no ponerlos se toma el uno).
-En el caso de los VARCHAR, Oracle no malgasta espacio por poner más espacio del deseado.
+En el caso de los VARCHAR, Oracle no malgasta espacio por poner mÃ¡s espacio del deseado.
 
 ** Numeros
 
-Los números decimales se indican con NUMBER(p,s) donde p es la precisión máxima y 
-s es la escala (número de decimales a la derecha de la coma).
+Los nÃºmeros decimales se indican con NUMBER(p,s) donde p es la precisiÃ³n mÃ¡xima y 
+s es la escala (nÃºmero de decimales a la derecha de la coma).
 Los decimales en Oracle se presenta con el punto y no con la coma.
 
-Para números enteros se indica NUMBER(p) donde p es el número de dígitos. Eso es
+Para nÃºmeros enteros se indica NUMBER(p) donde p es el nÃºmero de dÃ­gitos. Eso es
 equivalente a NUMBER(p,0).
 
-Para números de coma flotante (equivalentes a los flota o double de muchos
-lenguajes de programación) simplemente se indica el texto NUMBER sin precisión ni
+Para nÃºmeros de coma flotante (equivalentes a los flota o double de muchos
+lenguajes de programaciÃ³n) simplemente se indica el texto NUMBER sin precisiÃ³n ni
 escala.
 
 * Ejemplos:
 
-Formato 	Número escrito por el usuario		       Se almacena como…
+Formato 	NÃºmero escrito por el usuario		       Se almacena comoâ€¦
 NUMBER 			345255.345 				345255.345
 NUMBER(9) 		345255.345 				345255
 NUMBER(9,2) 		345255.345 				345255.36
-NUMBER(7) 		345255.345 				Da error de precisión
+NUMBER(7) 		345255.345 				Da error de precisiÃ³n
 NUMBER(7,-2) 		345255.345 				345300
-NUMBER(7,2) 		345255.345 				Da error de precisión
+NUMBER(7,2) 		345255.345 				Da error de precisiÃ³n
 
 
-La escala sólo indica los decimales que se respetarán del número, pero si es
+La escala sÃ³lo indica los decimales que se respetarÃ¡n del nÃºmero, pero si es
 negativa indica ceros a la izquierda del decimal.
 
 ** tipo LONG
@@ -76,43 +77,43 @@ Usar CLOB
 ** TIMESTAMP
 
 representa un instante concreto en el tiempo. 
-Un ejemplo de TIMESTAMP sería ‘2/2/2004 18:34:23,34521’.
+Un ejemplo de TIMESTAMP serÃ­a â€˜2/2/2004 18:34:23,34521â€™.
 
 ** intervalos
 
 -- INTERVAL YEAR TO MONTH
 
-Este tipo de datos almacena años y meses.
-Tras la palabra YEAR se puede indicar la precisión de los años (cifras del año), 
+Este tipo de datos almacena aÃ±os y meses.
+Tras la palabra YEAR se puede indicar la precisiÃ³n de los aÃ±os (cifras del aÃ±o), 
 por defecto es de dos.
 
 CREATE TABLE tiempos (meses INTERVAL YEAR(3) TO MONTH);
-INSERT INTO tiempos VALUES(’3-2’);
+INSERT INTO tiempos VALUES(â€™3-2â€™);
 
-En el ejemplo se inserta un registro que representa 3 años y dos meses.
+En el ejemplo se inserta un registro que representa 3 aÃ±os y dos meses.
 
 -- INTERVAL DAY TO SECOND
 
-Representa intervalos de tiempo que expresan días, horas, minutos y segundos.
-Se puede indicar la precisión tras el texto DAY y el número de decimales de los segundos tras el
+Representa intervalos de tiempo que expresan dÃ­as, horas, minutos y segundos.
+Se puede indicar la precisiÃ³n tras el texto DAY y el nÃºmero de decimales de los segundos tras el
 texto SECOND
 
 CREATE TABLE tiempos (dias INTERVAL DAY(3) TO SECOND(0));
-INSERT INTO tiempos VALUES(’2 7:12:23’);
+INSERT INTO tiempos VALUES(â€™2 7:12:23â€™);
 
-En el ejemplo anterior DAY(3) Significa que habrá una precisión de 3
+En el ejemplo anterior DAY(3) Significa que habrÃ¡ una precisiÃ³n de 3
 
 ** RAW
-Sirve para almacenar valores binarios de hasta 2000 bytes (se puede especificar el tamaño
-máximo entre paréntesis). El valor LONG RAW almacena hasta 2GB.
+Sirve para almacenar valores binarios de hasta 2000 bytes (se puede especificar el tamaÃ±o
+mÃ¡ximo entre parÃ©ntesis). El valor LONG RAW almacena hasta 2GB.
 
 ** LOB
-Son varios tipos de datos que permiten almacenar valores muy grandes. Más adelante se
+Son varios tipos de datos que permiten almacenar valores muy grandes. MÃ¡s adelante se
 comentan en su totalidad. Incluye a BLOB, CLOB, NCLOB y BFILE.
 
 
 ** ROWID
-Valor hexadecimal que representa la dirección única de una fila en su tabla.
+Valor hexadecimal que representa la direcciÃ³n Ãºnica de una fila en su tabla.
 
 
 *** Modificar Tablas
@@ -120,7 +121,7 @@ Valor hexadecimal que representa la dirección única de una fila en su tabla.
 RENAME nombreViejo TO nombreNuevo
 
 TRUNCATE TABLE seguida del nombre de una tabla, hace que se elimine el
-contenido de la tabla, pero no la tabla en sí. No se puede hacer Rollback
+contenido de la tabla, pero no la tabla en sÃ­. No se puede hacer Rollback
 
 ALTER TABLE nombreTabla ADD(nombreColumna TipoDatos
 [Propiedades]
@@ -132,15 +133,15 @@ ALTER TABLE nombreTabla MODIFY(columna tipo [propiedades]
 [columnaSiguiente tipo [propiedades] ...]
 
 COMMENT ON { TABLE NombreTabla | COLUMN tabla.nombreColumna }
-IS ‘Comentario’
+IS â€˜Comentarioâ€™
 
 -- Para mostrar los comentarios puestos se usan las siguientes vistas del diccionario de datos
-mediante la instrucción SELECT:
+mediante la instrucciÃ³n SELECT:
 
  USER_TAB_COMMENTS. Comentarios de las tablas del usuario actual.
  USER_COL_COMMENTS. Comentarios de las columnas del usuario actual.
- ALL_TAB_COMMENTS. Comentarios de las tablas de todos los usuarios (sólo administradores)
- ALL_COL_COMMENTS. Comentarios de las columnas de todos los usuarios (sólo administradores).
+ ALL_TAB_COMMENTS. Comentarios de las tablas de todos los usuarios (sÃ³lo administradores)
+ ALL_COL_COMMENTS. Comentarios de las columnas de todos los usuarios (sÃ³lo administradores).
 
 -- Valor por defecto:
 
@@ -152,12 +153,12 @@ precio NUMBER(11,2) DEFAULT 3.5);
 {CREATE TABLE nombreTabla |
 ALTER TABLE nombreTabla {ADD | MODIFY}}
 (campo tipo [propiedades] [,...]
-CONSTRAINT nombreRestricción tipoRestricción (columnas)
-[,CONSTRAINT nombrerestricción tipoRestricción (columnas) ...)
+CONSTRAINT nombreRestricciÃ³n tipoRestricciÃ³n (columnas)
+[,CONSTRAINT nombrerestricciÃ³n tipoRestricciÃ³n (columnas) ...)
 
-Los nombres de restricción no se pueden repetir para el mismo esquema, por lo que es
-buena idea incluir de algún modo el nombre de la tabla, los campos involucrados y el tipo
-de restricción en el nombre de la misma. Por ejemplo pieza_id_pk podría indicar que el
+Los nombres de restricciÃ³n no se pueden repetir para el mismo esquema, por lo que es
+buena idea incluir de algÃºn modo el nombre de la tabla, los campos involucrados y el tipo
+de restricciÃ³n en el nombre de la misma. Por ejemplo pieza_id_pk podrÃ­a indicar que el
 campo id de la tabla pieza tiene una clave principal (PRIMARY KEY).
 
 * Prohibir Nulos:
@@ -168,39 +169,39 @@ La otra forma (que admite nombre) es:
 CREATE TABLE cliente(dni VARCHAR2(9)
 CONSTRAINT dni_sinnulos NOT NULL(dni));
 
-* Valores únicos:
+* Valores Ãºnicos:
 
 CREATE TABLE cliente(dni VARCHAR2(9) UNIQUE);
 
 Otra forma es:
 CREATE TABLE cliente(dni VARCHAR2(9) CONSTRAINT dni_u UNIQUE);
 
-Si la repetición de valores se refiere a varios campos, la forma sería:
+Si la repeticiÃ³n de valores se refiere a varios campos, la forma serÃ­a:
 CREATE TABLE alquiler(dni VARCHAR2(9),
 cod_pelicula NUMBER(5),
 CONSTRAINT alquiler_uk UNIQUE(dni,cod_pelicula) ;
 
 * Clave Primaria:
-Debe ser no nula y única.
+Debe ser no nula y Ãºnica.
 
 CREATE TABLE cliente(
 dni VARCHAR2(9) PRIMARY KEY,
 nombre VARCHAR(50)) ;
 
-- poniendo nombre restricción:
+- poniendo nombre restricciÃ³n:
 CREATE TABLE cliente(
 dni VARCHAR2(9) CONSTRAINT cliente_pk PRIMARY KEY,
 nombre VARCHAR(50)) ;
 
-- para más de un campo:
+- para mÃ¡s de un campo:
 CREATE TABLE alquiler(dni VARCHAR2(9),
 cod_pelicula NUMBER(5),
 CONSTRAINT alquiler_pk PRIMARY KEY(dni,cod_pelicula) ;
 
-* clave secundaria o foránea
+* clave secundaria o forÃ¡nea
 
-Una clave secundaria o foránea, es uno o más campos de una tabla que están relacionados
-con la clave principal de los campos de otra tabla. La forma de indicar una clave foránea
+Una clave secundaria o forÃ¡nea, es uno o mÃ¡s campos de una tabla que estÃ¡n relacionados
+con la clave principal de los campos de otra tabla. La forma de indicar una clave forÃ¡nea
 es:
 CREATE TABLE alquiler(dni VARCHAR2(9),
 cod_pelicula NUMBER(5),
@@ -211,13 +212,13 @@ CONSTRAINT pelicula_fk FOREIGN KEY (cod_pelicula)
 	REFERENCES peliculas(cod)
 );
 
-También hubiera bastado con indicar sólo la tabla a la que hacemos referencia, 
+TambiÃ©n hubiera bastado con indicar sÃ³lo la tabla a la que hacemos referencia, 
 si no se indican los campos relacionados de esa tabla, se toma su clave principal (que es lo normal).
-Esto forma una relación entre dichas tablas, que además obliga al cumplimiento de la
+Esto forma una relaciÃ³n entre dichas tablas, que ademÃ¡s obliga al cumplimiento de la
 "integridad referencial". Esta integridad obliga a que cualquier dni incluido en la tabla
 alquiler tenga que estar obligatoriamente en la tabla de clientes.
 
-Otra forma de crear claves foráneas (sólo válida para claves de un solo campo) sin usar el 
+Otra forma de crear claves forÃ¡neas (sÃ³lo vÃ¡lida para claves de un solo campo) sin usar el 
 texto FOREIGN KEY
 CREATE TABLE alquiler(
  dni VARCHAR2(9) CONSTRAINT dni_fk
@@ -229,7 +230,7 @@ CREATE TABLE alquiler(
 La integridad referencial trae problemas:
 
 1) si borramos un registro en la tabla principal.
-Por ello Oracle nos ofrece dos soluciones a añadir tras la cláusula REFERENCES:
+Por ello Oracle nos ofrece dos soluciones a aÃ±adir tras la clÃ¡usula REFERENCES:
  1.A) ON DELETE SET NULL. Coloca nulos todas las claves secundarias relacionadas
 con la borrada.
  1.B) ON DELETE CASCADE. Borra todos los registros cuya clave secundaria es igual
@@ -238,19 +239,19 @@ que la clave del registro borrado.
 2) Si se desea cambiar el valor de la clave principal en un registro
 relacionado con claves secundarias. 
 En muchas bases de datos se implementan soluciones
-consistentes en añadir ON UPDATE CASCADE o ON UPDATE SET NULL. 
+consistentes en aÃ±adir ON UPDATE CASCADE o ON UPDATE SET NULL. 
 Oracle no implementa directamente estas soluciones. Por lo que hay que hacerlo de otra forma. Las
 soluciones son:
  2.A) Implementar un TRIGGER para que cuando se actualice el registro se actualicen las
 claves secundarias (el mecanismo de funcionamiento es parecido al que se muestra
-en el siguiente párrafo).
- 2.B) Añadir un registro igual que el que se quiere cambiar en la tabla principal, pero con
-el nuevo valor de la clave. Mediante una instrucción UPDATE actualizar a ese valor
+en el siguiente pÃ¡rrafo).
+ 2.B) AÃ±adir un registro igual que el que se quiere cambiar en la tabla principal, pero con
+el nuevo valor de la clave. Mediante una instrucciÃ³n UPDATE actualizar a ese valor
 de clave todos los registros de la tabla secundaria cuyo valor coincida con la antigua
 clave. Finalmente borrar el registro en la tabla principal con el valor antiguo de la
 clave.
 
-La sintaxis completa para añadir claves foráneas es:
+La sintaxis completa para aÃ±adir claves forÃ¡neas es:
 CREATE TABLE tabla(lista_de_campos
   CONSTRAINT nombreRestriccion FOREIGN KEY (listaCampos)
     REFERENCES tabla(clavePrincipalRelacionada)
@@ -265,19 +266,19 @@ CREATE TABLE tabla(lista_de_campos tipos propiedades,
         [ON UPDATE {SET NULL | CASCADE}]
 );
 
-* Restricciones de validación:
+* Restricciones de validaciÃ³n:
 
-Son restricciones que dictan una condición que deben cumplir los contenidos de una
+Son restricciones que dictan una condiciÃ³n que deben cumplir los contenidos de una
 columna.
 
-La expresión de la condición es cualquier expresión que devuelva verdadero o
+La expresiÃ³n de la condiciÃ³n es cualquier expresiÃ³n que devuelva verdadero o
 falso, pero si cumple estas premisas:
->No puede hacer referencia a números de fila
+>No puede hacer referencia a nÃºmeros de fila
 >No puede hacer referencia a objetos de SYSTEM o SYS
 >No se permiten usar las funciones SYSDATE, UID, USER y USERENV
 >No se permiten referencias a columnas de otras tablas (si a las de la misma tabla)
 
-Una misma columna puede tener múltiples CHECKS en su definición:
+Una misma columna puede tener mÃºltiples CHECKS en su definiciÃ³n:
 CREATE TABLE ingresos(cod NUMBER(5) PRIMARY KEY,
   concepto VARCHAR2(40) NOT NULL,
   importe NUMBER(11,2) CONSTRAINT importe_min
@@ -287,7 +288,7 @@ CREATE TABLE ingresos(cod NUMBER(5) PRIMARY KEY,
 );
 
 
-Para poder hacer referencia a otras columnas hay que construir la restricción de forma
+Para poder hacer referencia a otras columnas hay que construir la restricciÃ³n de forma
 independiente a la columna:
 CREATE TABLE ingresos(cod NUMBER(5) PRIMARY KEY,
 concepto VARCHAR2(40) NOT NULL,
@@ -297,22 +298,22 @@ CONSTRAINT importe_maximo
 CHECK (importe<importe_max)
 );
 
-* Añadir restricciones
+* AÃ±adir restricciones
 
 ALTER TABLE tabla
-ADD [CONSTRAINT nombre] tipoDeRestricción(columnas);
+ADD [CONSTRAINT nombre] tipoDeRestricciÃ³n(columnas);
 
-tipoRestricción es el texto CHECK, PRIMARY KEY o FOREIGN KEY
+tipoRestricciÃ³n es el texto CHECK, PRIMARY KEY o FOREIGN KEY
 
 * Borrar restricciones:
 
 ALTER TABLE tabla
 DROP PRIMARY KEY | UNIQUE(campos) |
-CONSTRAINT nombreRestricción [CASCADE]
+CONSTRAINT nombreRestricciÃ³n [CASCADE]
 
 
 * desactivar/activar restricciones
-A veces conviene temporalmente desactivar una restricción para saltarse las reglas que
+A veces conviene temporalmente desactivar una restricciÃ³n para saltarse las reglas que
 impone. La sintaxis es:
 ALTER TABLE tabla DISABLE CONSTRAINT nombre [CASCADE]
 
@@ -325,8 +326,8 @@ nombreViejo TO nombreNuevo;
 * mostrar restricciones:
 
 Tabla:
-USER_CONSTRAINTS ó
-ALL_CONSTRAINTS (sólo administradores)
+USER_CONSTRAINTS Ã³
+ALL_CONSTRAINTS (sÃ³lo administradores)
 
 Columnas:
 OWNER
@@ -335,7 +336,7 @@ CONSTRAINT_TYPE ( C.(CHECK o NOT NULL), P.(PRIMARY KEY), R. (FOREIGN KEY), U. (U
 TABLE_NAME
 
 Tabla: USER_CONS_COLUMNS
-muestra información sobre las columnas que participan en una restricción y con su orden de aparición.
+muestra informaciÃ³n sobre las columnas que participan en una restricciÃ³n y con su orden de apariciÃ³n.
 
 Ejemplo:
 
@@ -344,7 +345,7 @@ JORGE      EXIS_PK           EXISTENCIAS       TIPO              1
 JORGE      EXIS_PK           EXISTENCIAS       MODELO            2
 JORGE      EXIS_PK           EXISTENCIAS       N_ALMACEN         3
 
-Para saber de qué tipo son esas restricciones, habría que acudir a la vista
+Para saber de quÃ© tipo son esas restricciones, habrÃ­a que acudir a la vista
 USER_CONSTRAINTS.
 
 
@@ -357,7 +358,7 @@ Ver pagina 27 a 50
 *************************************************************************************
                      Comandos internos en SQL e iSQL*Plus
 *************************************************************************************
-
+```
 
 
 
