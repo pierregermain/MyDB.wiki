@@ -2,9 +2,10 @@
 TRUCOS SQL*PLUS
 ===============
 
+```
 SQL> set heading off; -- quitar cabeceras a las tablas
 SQL> r; -- repetir comando
-SQL> connect SH/ORACLE -- conectar cómo otro usari/contraseña
+SQL> connect SH/ORACLE -- conectar cÃ³mo otro usari/contraseÃ±a
 SQL> select * from tab; -- ver tablas
 SQL> select user from dual; -- ver con quien estoy conectado
 SQL> desc SALES; -- ver info de la tabla SALES
@@ -91,7 +92,7 @@ SQL> ALTER TABLE prueba SHRINK SPACE;
 DBA_TABLES
 ALL_TABLES
 
---> ES MUY IMPORTANTE HACER ESTO PARA QUE LA TABLA ESTE VACÍA DE VERDAD!!!
+--> ES MUY IMPORTANTE HACER ESTO PARA QUE LA TABLA ESTE VACÃA DE VERDAD!!!
 
 
 =================
@@ -111,7 +112,7 @@ SQL> ANALYZE TABLE prueba COMPUTE STATISTICS;
 PARTICIONES
 ===========
 
--- MÉTODOS PARTICIONAMIENTO - RANGE
+-- MÃ‰TODOS PARTICIONAMIENTO - RANGE
 
 CREATE TABLE VENTAS_CUATRIMESTRES
 	( comercial_id NUMBER(4),
@@ -129,7 +130,7 @@ PARTITION BY RANGE (fecha_venta)
 
 --> MAXVALUE para rango superior!!!!
 
--- MÉTODOS PARTICIONAMIENTO - LIST
+-- MÃ‰TODOS PARTICIONAMIENTO - LIST
 -- Mapea los datos en particiones, definidas sobre una lista de valores del
 
 partition key.
@@ -141,13 +142,13 @@ importe_venta NUMBER(6),
 fecha_venta DATE)
 PARTITION BY LIST (region_venta)
 (PARTITION ventas_1region VALUES ('ASTURIAS', 'GALICIA','MADRID'),
-PARTITION ventas_2region VALUES (‘ARAGON’,’CATALUÑA’,’VALENCIA’,
-’BALEARES’),
+PARTITION ventas_2region VALUES (â€˜ARAGONâ€™,â€™CATALUÃ‘Aâ€™,â€™VALENCIAâ€™,
+â€™BALEARESâ€™),
 PARTITION ventas_3region VALUES
-(‘ANDALUCIA’,EXTREMADURA,’MURCIA’));
+(â€˜ANDALUCIAâ€™,EXTREMADURA,â€™MURCIAâ€™));
 
 
--- MÉTODOS PARTICIONAMIENTO - HASH
+-- MÃ‰TODOS PARTICIONAMIENTO - HASH
 
 CREATE TABLE ventas_regiones
 ( comercial_id NUMBER(4),
@@ -155,11 +156,11 @@ comercial_nombre VARCHAR2(40),
 region_venta VARCHAR2(40),
 importe_venta NUMBER(6),
 fecha_venta DATE)
-PARTITION BY HASH (comercial_id) -- Criterio de cómo ordenar los datos en particiones
-PARTITIONS 4; -- Número de particiones
+PARTITION BY HASH (comercial_id) -- Criterio de cÃ³mo ordenar los datos en particiones
+PARTITIONS 4; -- NÃºmero de particiones
 
 
--- MÉTODOS PARTICIONAMIENTO - COMPOSITE
+-- MÃ‰TODOS PARTICIONAMIENTO - COMPOSITE
 
 CREATE TABLE ventas_composite_rl
 ( comercial_id NUMBER(4),
@@ -170,30 +171,30 @@ fecha_venta DATE)
 PARTITION BY RANGE (fecha_venta)
 SUBPARTITION BY LIST (region_venta)
 SUBPARTITION TEMPLATE (
-SUBPARTITION ventas_1region VALUES ('ASTURIAS', ‘GALICIA’,’CANTABRIA’,‘MADRID’),
-SUBPARTITION ventas_2region VALUES(‘ARAGON’,’CATALUÑA’,’VALENCIA’,’BALEARES’),
-SUBPARTITION ventas_3region VALUES (‘ANDALUCIA’,’C.LA MANCHA’,’MURCIA’))
+SUBPARTITION ventas_1region VALUES ('ASTURIAS', â€˜GALICIAâ€™,â€™CANTABRIAâ€™,â€˜MADRIDâ€™),
+SUBPARTITION ventas_2region VALUES(â€˜ARAGONâ€™,â€™CATALUÃ‘Aâ€™,â€™VALENCIAâ€™,â€™BALEARESâ€™),
+SUBPARTITION ventas_3region VALUES (â€˜ANDALUCIAâ€™,â€™C.LA MANCHAâ€™,â€™MURCIAâ€™))
 ( PARTITION ventas_1cuat VALUES LESS THAN
-(TO_DATE(‘01/05/2004’,’DD/MM/YYYY’)),
+(TO_DATE(â€˜01/05/2004â€™,â€™DD/MM/YYYYâ€™)),
 PARTITION ventas_2cuat VALUES LESS THAN
-(TO_DATE(‘01/09/2004’,’DD/MM/YYYY’)),
+(TO_DATE(â€˜01/09/2004â€™,â€™DD/MM/YYYYâ€™)),
 PARTITION ventas_3cuat VALUES LESS THAN
-(TO_DATE(‘01/01/2005’,’DD/MM/YYYY’)));
+(TO_DATE(â€˜01/01/2005â€™,â€™DD/MM/YYYYâ€™)));
 
 ----------------
 TABLAS TEMPORALES
 -----------------
 
--- Mantienen los datos únicamente durante la sesión o transacción en curso.
+-- Mantienen los datos Ãºnicamente durante la sesiÃ³n o transacciÃ³n en curso.
 Dos tipos:
 
-PRESERVE: datos permanecen hasta finaliza sesión
+PRESERVE: datos permanecen hasta finaliza sesiÃ³n
 
 	CREATE GLOBAL TEMPORARY TABLE prueba_temp2
 	( campo1 NUMBER)
 	ON COMMIT DELETE ROWS;
 
-DELETE: datos permanecen hasta finaliza transacción
+DELETE: datos permanecen hasta finaliza transacciÃ³n
 
 	CREATE GLOBAL TEMPORARY TABLE prueba_temp1
 	( campo1 NUMBER)
@@ -436,7 +437,7 @@ SQL> SPOOL OFF ------------------> NO OLVIDAR!!
 -- NO OLVIDAR SPOOL OFF
 
 -- Ir al Enterprise Manager "Cargar datos de archivo de usuario"
---> Cargamos el Fichero guardado anteriormente. Además limpiarlo!!!
+--> Cargamos el Fichero guardado anteriormente. AdemÃ¡s limpiarlo!!!
 --> D:\carga.txt
 
 -- ARCHIVO DE CONTROL:
@@ -510,7 +511,7 @@ create table PLAN_TABLE (
 );
 
 
--- Creacion del plan de ejecución para cierta SELECT
+-- Creacion del plan de ejecuciÃ³n para cierta SELECT
 EXPLAIN PLAN
 FOR
 SELECT prod_Name FROM products;
@@ -527,7 +528,7 @@ SQL>@D:\oracle\product\10.2.0\db_1\RDBMS\ADMIN\utlxpls.sql
 ====================
 GENERACION DE TRAZAS
 ====================
-- Siempre sacar trazas cuando se vaya a cambiar algo. No te fies nunca de los tiempos de ejecución.
+- Siempre sacar trazas cuando se vaya a cambiar algo. No te fies nunca de los tiempos de ejecuciÃ³n.
 
 -- Mirar el siguiente parametro (con el usario system)
 SQL> connect system/oracle
@@ -547,7 +548,7 @@ SQL> Select * from INDICES where a = 100;
 -- 3 Desactivar la traza
 SQL> ALTER SESSION SET SQL_TRACE = FALSE;
 
--- 4 Dar formato al siguiente fichero (el último modificado del siguiente directorio)
+-- 4 Dar formato al siguiente fichero (el Ãºltimo modificado del siguiente directorio)
 D:\ORACLE\PRODUCT\10.2.0\ADMIN\CLE\UDUMP
 
 -- 5 TKPROF:
@@ -574,7 +575,7 @@ Fetch        2      0.00       0.00          0          3          0           1
 total        4      0.00       0.03          1          6          0           1
 
 Misses in library cache during parse: 1 --                    <-----  'FALLOS EN LA COMPILACION'
-Optimizer mode: ALL_ROWS  --                                  <----- Optimizador usado (ver explicación)
+Optimizer mode: ALL_ROWS  --                                  <----- Optimizador usado (ver explicaciÃ³n)
 Parsing user id: 5  
 
 Rows     Row Source Operation
@@ -658,7 +659,7 @@ METODOS ACCESO
 
 -- desbloquear usuario
 SYSTEM> ALTER USER OE IDENTIFIED BY ORACLE ACCOUNT UNLOCK
---> OE es usuario, ORACLE es contraseña 
+--> OE es usuario, ORACLE es contraseÃ±a 
 
 SYSTEM> SET AUTOTRACE TRACEONLY;
 SYSTEM> SELECT * FROM OE.EMPLOYEES;
@@ -667,7 +668,7 @@ SYSTEM> SELECT * FROM OE.EMPLOYEES;
 ********************************************************************************
 
 SQL> desc oe.employees;
- Nombre                                    ¿Nulo?   Tipo
+ Nombre                                    Â¿Nulo?   Tipo
  ----------------------------------------- -------- ----------------------------
  EMPLOYEE_ID                               NOT NULL NUMBER(6)
  FIRST_NAME                                         VARCHAR2(20)
@@ -723,13 +724,13 @@ SQL> SELECT FIRST_NAME, EMPLOYEE_ID FROM OE.employees
 NOTA:
 =====
 
---> En el método anterior recorre TODA la tabla, pero si la tabla es GRANDE no lo haría.
+--> En el mÃ©todo anterior recorre TODA la tabla, pero si la tabla es GRANDE no lo harÃ­a.
 
 ********************************************************************************
 
 SQL> SELECT EMPLOYEE_ID FROM OE.employees
 
---> ahora accede a todo el INDICE, no la tabla. Eso es mucho mas rápido que acceder a toda la tabla
+--> ahora accede a todo el INDICE, no la tabla. Eso es mucho mas rÃ¡pido que acceder a toda la tabla
 
 |   0 | SELECT STATEMENT |               |   107 |   428 |     1   (0)| 00:00:01
 |   1 |  INDEX FULL SCAN | EMP_EMP_ID_PK |   107 |   428 |     1   (0)| 00:00:01
@@ -762,13 +763,13 @@ Alexis
 
 
 ===============================
-METODOS DE UNIÓN (JOIN METHODS)
+METODOS DE UNIÃ“N (JOIN METHODS)
 ================================
 
 
 SYSTEM> desc oe.departments;
 
- Nombre                                    ¿Nulo?   Tipo
+ Nombre                                    Â¿Nulo?   Tipo
  ----------------------------------------- -------- ----------------------------
  DEPARTMENT_ID                             NOT NULL NUMBER(4)
  DEPARTMENT_NAME                           NOT NULL VARCHAR2(30)
@@ -889,7 +890,7 @@ Predicate Information (identified by operation id):
 
    4 - access("D"."DEPARTMENT_ID"="E"."DEPARTMENT_ID")
 
-(2) -- CAMBIANDO EL PLAN DE EJECUCIÓN
+(2) -- CAMBIANDO EL PLAN DE EJECUCIÃ“N
 
 SELECT  /*+ ORDERED */ department_name, first_name, last_name 
 FROM  oe.departments D, oe.employees E
@@ -1136,7 +1137,7 @@ select * from oe.employees ;
 107 filas seleccionadas.
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 ----------------------------------------------------------
 Plan hash value: 1445457117
 
@@ -1148,7 +1149,7 @@ Plan hash value: 1445457117
 -------------------------------------------------------------------------------
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
        1036  recursive calls
           0  db block gets
@@ -1172,7 +1173,7 @@ Estadísticas
  select  /*+ ALL_ROWS */ * from oe.employees ;
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 ----------------------------------------------------------
 Plan hash value: 1445457117
 
@@ -1184,7 +1185,7 @@ Plan hash value: 1445457117
 -------------------------------------------------------------------------------
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
        1056  recursive calls
           0  db block gets
@@ -1213,7 +1214,7 @@ Estadísticas
       9999
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 ----------------------------------------------------------
 Plan hash value: 3620601557
 
@@ -1230,7 +1231,7 @@ Note
    - dynamic sampling used for this statement
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
         583  recursive calls
           0  db block gets
@@ -1257,7 +1258,7 @@ select /*+ ALL_ROWS */ count (*) from indices;
       9999
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 ----------------------------------------------------------
 Plan hash value: 3620601557
 
@@ -1274,7 +1275,7 @@ Note
    - dynamic sampling used for this statement
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
         583  recursive calls
           0  db block gets
@@ -1298,7 +1299,7 @@ Estadísticas
 select /*+ FIRST_ROWS(100) */ count (*) from indices;
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 ----------------------------------------------------------
 Plan hash value: 3620601557
 
@@ -1315,7 +1316,7 @@ Note
    - dynamic sampling used for this statement
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
         974  recursive calls
           0  db block gets
@@ -1374,7 +1375,7 @@ Accounting                               110
 11 filas seleccionadas.
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 
 ----------------------------------------------------------------------------------------
 | Id  | Operation          | Name              | Rows  | Bytes | Cost (%CPU)| Time     |
@@ -1391,7 +1392,7 @@ Predicate Information (identified by operation id):
    3 - access("E2"."DEPARTMENT_ID"="D"."DEPARTMENT_ID")
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
           9  recursive calls
           0  db block gets
@@ -1450,7 +1451,7 @@ Payroll                                  270
 16 filas seleccionadas.
 
 
-Plan de Ejecución
+Plan de EjecuciÃ³n
 
 ----------------------------------------------------------------------------------------
 | Id  | Operation          | Name              | Rows  | Bytes | Cost (%CPU)| Time     |
@@ -1467,7 +1468,7 @@ Predicate Information (identified by operation id):
    3 - access("E"."DEPARTMENT_ID"="D"."DEPARTMENT_ID")
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
           9  recursive calls
           0  db block gets
@@ -1511,7 +1512,7 @@ Predicate Information (identified by operation id):
        filter("E"."DEPARTMENT_ID" IS NOT NULL)
 
 
-Estadísticas
+EstadÃ­sticas
 ----------------------------------------------------------
           8  recursive calls
           0  db block gets
@@ -1531,7 +1532,7 @@ Estadísticas
 OTRA
 ====
 
-usar el MINUS, pero no es nada eficiente y además solo puedes sacar el department_id
+usar el MINUS, pero no es nada eficiente y ademÃ¡s solo puedes sacar el department_id
 
 
 
@@ -1547,7 +1548,7 @@ ANALIZE
 
 ANALYZE TABLE nombre_tabla COMPUTE STATISTICS
 --> Dev BLOCKS-NUM_ROWS, si dev. nada hay que analizarla
---> Columna LAST_ANALYZED nos dice cuando ha sido analizado por última vez (DD/MM/YYYY HH:MM:SS)
+--> Columna LAST_ANALYZED nos dice cuando ha sido analizado por Ãºltima vez (DD/MM/YYYY HH:MM:SS)
 
 Ejemplo:
 
@@ -1599,7 +1600,7 @@ WHERE TABLE_NAME = 'VENTAS';
 ---------- ---------- --------
       2639     918843 02/06/11
 
----> Cómo esta tabla nunca ha tenido actualizaciones pues el resultado es el mismo
+---> CÃ³mo esta tabla nunca ha tenido actualizaciones pues el resultado es el mismo
 
 
 ================
@@ -1643,7 +1644,7 @@ GRANT EXECUTE ON DBMS_STATS TO BOS_MNTRREY;
 
 1. DBMS_STATS.GATHER_DATABASE_STATS --> CUIDADO AL USARLO, SACA INFO DE TODO
 2. DBMS_STATS.GATHER_DICTIONARY_STATS
-3. DBMS_STATS.GATHER_SCHEMA_STATS ('OE') --> Saca estadísticas de esquemas
+3. DBMS_STATS.GATHER_SCHEMA_STATS ('OE') --> Saca estadÃ­sticas de esquemas
 4. DBMS_STATS.GATHER_SYSTEM_STATS ('SYSTEM','VENTAS') --> Todos los objetos de SYSTEM
 5. DBMS_STATS.GATHER_TABLE_STATS ('OE','ORDERS')
 6. DBMS_STATS.GATHER_INDEX_STATS
@@ -1658,11 +1659,11 @@ OTPIMIZER_COST, CPU_TIME, ELAPSED_TIME
 FROM V$SQLAREA
 ORDER BY DISK_READS DESC;
 
--- A nivel de Administración
+-- A nivel de AdministraciÃ³n
 V$SESSION ----> En esta vista vemos sesiones abiertas
 V$PROCESS ----> Cada proceso ejecutandose ahora mismo e Info de la memoria PGA de cada proceso
-V$SYSSTAT ----> Info de estádisticas del sistema
-V$SESSTAT ----> Estadistica de la sesión
+V$SYSSTAT ----> Info de estÃ¡disticas del sistema
+V$SESSTAT ----> Estadistica de la sesiÃ³n
 
 
 
@@ -1686,6 +1687,7 @@ ORGANIZATION EXTERNAL
 );
 
 select count (*) from ext_ventas;
+```
 
 
 
