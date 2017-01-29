@@ -1,12 +1,13 @@
+```
 RESUMEN PLSQL:
 
-Operadores aritméticos
+Operadores aritmÃ©ticos
 
 + Suma
-* Multiplicación
-** Exponenciación
-- Sustracción
-/ División
+* MultiplicaciÃ³n
+** ExponenciaciÃ³n
+- SustracciÃ³n
+/ DivisiÃ³n
 
 
 
@@ -16,17 +17,17 @@ Operadores relacionales
 <> Distinto de
 ^= Distinto de
 > Mayor que
-¡= Distinto de
+Â¡= Distinto de
 < Menor que
 = Igual
 
-Símbolos especiales
+SÃ­mbolos especiales
 
-( ) Separadores de lista and NAME in (‘Jose’, ‘Juan’, ‘Pedro’)
+( ) Separadores de lista and NAME in (â€˜Joseâ€™, â€˜Juanâ€™, â€˜Pedroâ€™)
 ; Fin de orden procedure_name(arg1, arg2)
-‘ Cadena de caracteres if var1= ‘Jose’ ...
-:= Asignación reg := reg+1
-|| Concatenación nombre := ‘Juan’ || ‘Perez’
+â€˜ Cadena de caracteres if var1= â€˜Joseâ€™ ...
+:= AsignaciÃ³n reg := reg+1
+|| ConcatenaciÃ³n nombre := â€˜Juanâ€™ || â€˜Perezâ€™
 -- Esto es un comentario
 /* esto es un comentario */
 
@@ -104,30 +105,30 @@ END;
 
 ** IF - THEN
 
-IF condición THEN
+IF condiciÃ³n THEN
 secuencia_de_sentencias
 END IF;
 
-IF condición THEN
+IF condiciÃ³n THEN
 calcular_bonus (emp_id)
 UPDATE sueldos SET pago = pago + bonus WHERE emp_no = emp_id;
 END IF;
 
 ** IF - THEN - ELSE
 
-IF condición THEN
+IF condiciÃ³n THEN
 secuencia_de_sentencias_1
 ELSE
 secuencia_de_sentencias_2
 END IF;
 
-IF tipo_trans = ‘CR’ THEN
+IF tipo_trans = â€˜CRâ€™ THEN
 UPDATE cuentas SET balance = balance + credito WHERE (...)
 ELSE
 UPDATE cuentas SET balance = balance - debito WHERE (...)
 END IF;
 
-IF tipo_trans = ‘CR’ THEN
+IF tipo_trans = â€˜CRâ€™ THEN
 UPDATE cuentas SET balance = balance + credito WHERE (...)
 ELSE
 IF nuevo_balance >= minimo_balance THEN
@@ -141,9 +142,9 @@ END IF;
 ** IF - THEN - ELSIF
 
 
-IF condición_1 THEN
+IF condiciÃ³n_1 THEN
 secuencia_de_sentencias_1
-ELSIF condición_2 THEN
+ELSIF condiciÃ³n_2 THEN
 secuencia_de_sentencias_2
 ELSE
 secuencia_de_sentencias_3
@@ -177,14 +178,14 @@ END LOOP;
 
 LOOP
 FECTH c1 INTO (...)
-EXIT WHEN c1%NOTFOUND; -- termina el loop si la condición es verdadera
+EXIT WHEN c1%NOTFOUND; -- termina el loop si la condiciÃ³n es verdadera
 (...)
 END LOOP;
 CLOSE c1;
 
 ** WHILE LOOP
 
-WHILE condición LOOP
+WHILE condiciÃ³n LOOP
 secuencia_de_sentencias
 END LOOP;
 
@@ -194,7 +195,7 @@ FOR contador IN [REVERSE] valor_minimo..valor_maximo LOOP
 secuencia_de_sentencias
 END LOOP;
 
-- Un contador de loop tiene validez sólo dentro del ciclo
+- Un contador de loop tiene validez sÃ³lo dentro del ciclo
 
 FOR j IN 1..10 LOOP
 FETCH c1 INTO emprec;
@@ -204,17 +205,17 @@ END LOOP;
 
 *** Cursores
  
-Implicitos y explicitos (para consultas que devuelvan más de una fila).
+Implicitos y explicitos (para consultas que devuelvan mÃ¡s de una fila).
 Comandos: OPEN, FETCH, CLOSE
 
-** Declaración 
+** DeclaraciÃ³n 
 
 DECLARE
-CURSOR nombre_cursor [ (parámetro1 [, parámetro2](...)) ]
+CURSOR nombre_cursor [ (parÃ¡metro1 [, parÃ¡metro2](...)) ]
 [RETURN tipo_de_retorno] IS sentencia_select ;
 
 
-nombre_del_parametro [IN] tipo_de_dato [ { := | DEFAULT} expresión ]
+nombre_del_parametro [IN] tipo_de_dato [ { := | DEFAULT} expresiÃ³n ]
 
 * Ejemplo:
 
@@ -235,7 +236,7 @@ OPEN c1;
 (...)
 END;
 
-** Paso de Parámetros:
+** Paso de ParÃ¡metros:
 
 DECLARE
 emp_name emp.name%TYPE;
@@ -247,7 +248,7 @@ OPEN c1(emp_name, 3000);
 OPEN c1("John", 1500);
 OPEN c1(emp_name, salary);
 
-** Recuperación de Filas
+** RecuperaciÃ³n de Filas
 
 - Ejemplo:
 
@@ -267,7 +268,7 @@ LOOP
  FETCH c1 INTO (...)
  IF c1%FOUND THEN -- fetch exitoso
   (...)
- ELSE -- fetch falló; se sale del loop
+ ELSE -- fetch fallÃ³; se sale del loop
  EXIT;
  END IF;
 END LOOP;
@@ -313,7 +314,7 @@ ZERO_DIVIDE
 
 ** Excepciones definidas por el usuario
 
-* Declaración
+* DeclaraciÃ³n
 
 DECLARE
 error_01 EXCEPTION;
@@ -321,16 +322,16 @@ error_01 EXCEPTION;
 * La sentencia RAISE:
 
 DECLARE
-out_of_stock EXCEPTION; -- declaración de la excepción
+out_of_stock EXCEPTION; -- declaraciÃ³n de la excepciÃ³n
 total NUMBER(4);
 BEGIN
 (...)
 IF total < 1 THEN
-RAISE out_of_stock; -- llamada a la excepción
+RAISE out_of_stock; -- llamada a la excepciÃ³n
 END IF;
 EXCEPTION
 WHEN out_of_stock THEN
--- manejar el error aquí
+-- manejar el error aquÃ­
 WHEN OTHERS THEN
 (...)
 END;
@@ -345,7 +346,7 @@ new_balance REAL;
 overdrown EXCEPTION;
 BEGIN
 SELECT bal INTO old_balance FROM accts WHERE acct_no = acct_id;
-new_balance := old_balance – amount;
+new_balance := old_balance â€“ amount;
 IF new_balance < 0 THEN
 RAISE overdrown;
 ELSE
@@ -358,25 +359,25 @@ END debit_account;
 
 ** Procediemientos:
 
-PROCEDURE nombre [ (parámetro [, parámetro, (...)] ) ] IS
+PROCEDURE nombre [ (parÃ¡metro [, parÃ¡metro, (...)] ) ] IS
 [declaraciones_locales]
 BEGIN
 sentencias_ejecutables
 [EXCEPTION
-condiciones_de_excepción]
+condiciones_de_excepciÃ³n]
 END [nombre] ;
 
 
-nombre_parámetro [IN | OUT [NOCOPY] | IN OUT [NOCOPY] tipo_de_dato
-[ { := | DEFAULT } expresión ]
+nombre_parÃ¡metro [IN | OUT [NOCOPY] | IN OUT [NOCOPY] tipo_de_dato
+[ { := | DEFAULT } expresiÃ³n ]
 
 
-* Uso Inválido:
+* Uso InvÃ¡lido:
 
 PROCEDURE xxx (param01 CHAR(5)) IS (...)
 
-* Uso válido: E s necesario restringir el largo de una cadena como la del ejemplo, 
-se puede corregir la situación codificando la llamada al procedimiento xxx de la
+* Uso vÃ¡lido: E s necesario restringir el largo de una cadena como la del ejemplo, 
+se puede corregir la situaciÃ³n codificando la llamada al procedimiento xxx de la
 siguiente manera:
 
 DECLARE
@@ -386,12 +387,12 @@ PROCEDURE xxx (param01 Char5) IS (...)
 
 ** Funciones:
 
-FUNCTION nombre [ (parámetro [, parámetro, (...)] ) ]
+FUNCTION nombre [ (parÃ¡metro [, parÃ¡metro, (...)] ) ]
 RETURN tipo_de_dato IS
 BEGIN
 sentencias_ejecutables
 [EXCEPTION
-condiciones_de_excepción]
+condiciones_de_excepciÃ³n]
 END [nombre] ;
 
 * Ejemplo:
@@ -407,10 +408,10 @@ RETURN (salario >= salario_minimo) AND
 (salario <= salario_maximo)
 END revisa_salario ;
 
-nombre_parámetro [IN | OUT [NOCOPY] | IN OUT [NOCOPY] tipo_de_dato
-[ { := | DEFAULT } expresión ]
+nombre_parÃ¡metro [IN | OUT [NOCOPY] | IN OUT [NOCOPY] tipo_de_dato
+[ { := | DEFAULT } expresiÃ³n ]
 
-* Invocación:
+* InvocaciÃ³n:
 
 DECLARE
 renta_actual REAL;
@@ -422,25 +423,25 @@ IF revisa_salario (renta_actual, codcargo) THEN (...)
 
 ** La sentencia RETURN
 
-Esta sentencia termina inmediatamente la ejecución de un programa, retornando el control al
-bloque de programa que lo llamó. No se debe confundir con la cláusula return de las funciones,
+Esta sentencia termina inmediatamente la ejecuciÃ³n de un programa, retornando el control al
+bloque de programa que lo llamÃ³. No se debe confundir con la clÃ¡usula return de las funciones,
 que especifica el tipo de dato devuelto por ella. En el caso de las funciones, esta sentencia debe contener un valor, que es aquel que
-se va a devolver al programa que la llamó.
+se va a devolver al programa que la llamÃ³.
 
-*** Creación de paquetes
+*** CreaciÃ³n de paquetes
 
-Un paquete es un esquema u objeto que agrupa tipos de PL/SQL relacionados, ítems y
-subprogramas. Los paquetes se constituyen de dos partes: la especificación y el cuerpo.
+Un paquete es un esquema u objeto que agrupa tipos de PL/SQL relacionados, Ã­tems y
+subprogramas. Los paquetes se constituyen de dos partes: la especificaciÃ³n y el cuerpo.
 
-La especificación (1) es la interfaz con las aplicaciones. En ella es posible declarar los tipos,
+La especificaciÃ³n (1) es la interfaz con las aplicaciones. En ella es posible declarar los tipos,
 variables, constantes, excepciones, cursores y subprogramas disponibles para su uso
 posterior.
 
-El cuerpo (2)define completamente a cursores y subprogramas e implementa lo que se declaró
-inicialmente en la especificación.
+El cuerpo (2)define completamente a cursores y subprogramas e implementa lo que se declarÃ³
+inicialmente en la especificaciÃ³n.
 
 
--------------- Especificación (1) -----------------------
+-------------- EspecificaciÃ³n (1) -----------------------
 CREATE OR REPLACE PACKAGE emp_actions AS 
 TYPE EmpRecTyp IS RECORD (emp_id INTEGER, salary REAL);
 CURSOR desc_salary RETURN EmpRecTyp;
@@ -770,19 +771,19 @@ delete from pwb_temp
 commit
 /
 
-** A continuación, un conjunto de ejemplos de uso de PL/SQL para probar:
+** A continuaciÃ³n, un conjunto de ejemplos de uso de PL/SQL para probar:
 
 1. En la tabla emp incrementar el salario el 10% a los empleados que tengan una
-comisión superior al 5% del salario
+comisiÃ³n superior al 5% del salario
 
 /*1. En la tabla emp incrementar el salario el 10% a los empleados que tengan una
-comisión superior al 5% del salario.*/
+comisiÃ³n superior al 5% del salario.*/
 
 /* Tabla implicada
 PWB_EMP (Empno,Ename, Job, Mgr, Hiredate, sal, comm, deptno)
 */
 
-/* Pseudocódigo:
+/* PseudocÃ³digo:
 
    SI COMM > (5% de SAL)
        --> incrementar SAL un 10%
@@ -807,7 +808,7 @@ WHERE COMM > (SAL*5/100);
 
 /**/
 
-/* Para volver a ponerlo cómo estaba
+/* Para volver a ponerlo cÃ³mo estaba
 UPDATE pwb_emp
 SET SAL = 1600 WHERE EMPNO = 7499; -- 1760
 UPDATE pwb_emp
@@ -819,11 +820,11 @@ END;
 
 
 
-2.- Añadir la columna total2 y en ella escribir la suma del salario y la comisión de los
-empleados con comisión distinta de 0.
+2.- AÃ±adir la columna total2 y en ella escribir la suma del salario y la comisiÃ³n de los
+empleados con comisiÃ³n distinta de 0.
 
-/*2.- Añadir la columna total2 y en ella escribir la suma del salario y la comisión de los
-empleados con comisión distinta de 0.*/
+/*2.- AÃ±adir la columna total2 y en ella escribir la suma del salario y la comisiÃ³n de los
+empleados con comisiÃ³n distinta de 0.*/
 
 /* PISTA: uso EXECUTE INMEDIATE para poder alterar una tabla
    desde dentro del programa PL/SQL */
@@ -832,15 +833,15 @@ empleados con comisión distinta de 0.*/
 PWB_EMP (Empno,Ename, Job, Mgr, Hiredate, sal, comm, deptno)
 */
 
-/* Pseudocódigo:
+/* PseudocÃ³digo:
 
-  1.) Añadir la columna total2
+  1.) AÃ±adir la columna total2
   2.) Insertar en dicha columna (salario + comision) cuando comision <> 0
 
 */   
 
 ---------------------------------------------------------------
-/* Mi manera 1 de hacerlo : sólo actualizando la columna creada */
+/* Mi manera 1 de hacerlo : sÃ³lo actualizando la columna creada */
 
 DECLARE
   
@@ -919,7 +920,7 @@ END;
 
 ------------------------------------------------------------------
 /* Alternativa 2 libro : Con un cursor */
--- OJO: Para que funcione he añadido COMM <> 0 despues del FETCH
+-- OJO: Para que funcione he aÃ±adido COMM <> 0 despues del FETCH
 
 DECLARE
 comm pwb_emp.comm%type;
@@ -947,11 +948,11 @@ END;
 
 
 
-3.- Insertar un empleado en la tabla EMP. Su número será superior a los existentes y la
-fecha de incorporación a la empresa será la actual.
+3.- Insertar un empleado en la tabla EMP. Su nÃºmero serÃ¡ superior a los existentes y la
+fecha de incorporaciÃ³n a la empresa serÃ¡ la actual.
 
-/* 3.- Insertar un empleado en la tabla EMP. Su número será superior a los existentes y la
-fecha de incorporación a la empresa será la actual. */
+/* 3.- Insertar un empleado en la tabla EMP. Su nÃºmero serÃ¡ superior a los existentes y la
+fecha de incorporaciÃ³n a la empresa serÃ¡ la actual. */
 
 ---------------------------------------------------------------------------
 /* Mi manera de hacerlo : usando un cursor : NO FUNCIONA, DA ERROR PLS-00302 */
@@ -1024,10 +1025,10 @@ END;
 
 
 
-4.- Realizar un procedimiento para cambiar la fecha por el número de año.
+4.- Realizar un procedimiento para cambiar la fecha por el nÃºmero de aÃ±o.
 
 /*4.- Realizar un procedimiento 
-para cambiar la fecha por el número de año. */
+para cambiar la fecha por el nÃºmero de aÃ±o. */
 
 /* Version del libro: No funciona, se queda pensando */
 DECLARE
@@ -1085,10 +1086,10 @@ END;
 
 
 
-5.- Añadir un nuevo empleado en la tabla emp. El número de empleado será el del último + 10. La fecha la actual, el departamento el 40.
+5.- AÃ±adir un nuevo empleado en la tabla emp. El nÃºmero de empleado serÃ¡ el del Ãºltimo + 10. La fecha la actual, el departamento el 40.
 
-/* 5.- Añadir un nuevo empleado en la tabla emp. 
-El número de empleado será el del último + 10. 
+/* 5.- AÃ±adir un nuevo empleado en la tabla emp. 
+El nÃºmero de empleado serÃ¡ el del Ãºltimo + 10. 
 La fecha la actual, el departamento el 40.*/
 
 /* Mi Version */
@@ -1152,13 +1153,13 @@ END;
 
 /**/
 
-6.- Buscar todos los empleados que tienen un salario + comisión superior a 2000 y
-asignarles como nuevo salario esta suma. Sólo para los que tienen comisión.
+6.- Buscar todos los empleados que tienen un salario + comisiÃ³n superior a 2000 y
+asignarles como nuevo salario esta suma. SÃ³lo para los que tienen comisiÃ³n.
 
 /*6.- Buscar todos los empleados 
-que tienen un salario + comisión superior a 2000 y
+que tienen un salario + comisiÃ³n superior a 2000 y
 asignarles como nuevo salario esta suma. 
-Sólo para los que tienen comisión. */
+SÃ³lo para los que tienen comisiÃ³n. */
 
 -------------------------------------------------------------
 /* A mi manera */
@@ -1286,8 +1287,8 @@ END;
 /**/
 
 
-Para ejecutar execute vende(‘TENNIS RACKET’);
+Para ejecutar execute vende(â€˜TENNIS RACKETâ€™);
 
-
+```
 
 
