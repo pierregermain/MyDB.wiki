@@ -1,7 +1,7 @@
 ### CONECTARSE CON USUARIO ROOT
-
+```
 mysql -u root -p
-
+```
 ### COMPROBACIÓN USUARIOS
 
 use mysql
