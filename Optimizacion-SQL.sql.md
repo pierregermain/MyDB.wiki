@@ -1,6 +1,6 @@
-===============
+### ===============
 TRUCOS SQL*PLUS
-===============
+### ===============
 
 ```
 SQL> set heading off; -- quitar cabeceras a las tablas
