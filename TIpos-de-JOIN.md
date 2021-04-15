@@ -1,6 +1,6 @@
 - [OUTER JOIN vs. INNER JOIN](#outer-join-vs-inner-join)
 	- [LEFT OUTER JOIN (o LEFT JOIN)](#left-outer-join-o-left-join)
-		- [RIGHT OUTER JOIN](#right-outer-join)
+	- [RIGHT OUTER JOIN](#right-outer-join)
 - [INNER JOIN](#inner-join)
 - [FULL OUTER JOIN](#full-outer-join)
 - [Otros tipos de JOIN](#otros-tipos-de-join)
@@ -26,7 +26,7 @@ SELECT left_tbl.*
   WHERE right_tbl.id IS NULL;
 ```
 
-#### RIGHT OUTER JOIN
+### RIGHT OUTER JOIN
 
   - Mantiene siempre los ID's de la "Right" Table
   - Por lo tanto pueden aparecer NULLS en la tabla izquierda LEFT.
