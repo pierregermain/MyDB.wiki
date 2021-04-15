@@ -11,7 +11,7 @@
 - Resultado nos da una tabla
   (Une dos tablas, a la izquierda la tabla que llamaremos LEFT, a la derecha la tabla RIGHT)
 - Dependiendo del resultado que queramos hacemos uno u otro tipo
-- Se juntan las tablas según un ID que viene especificado en con el ON
+- Se juntan las tablas según un ID que viene especificado con el *ON*
 - No hace falta especificar OUTER
 
 ### LEFT OUTER JOIN (o LEFT JOIN)
