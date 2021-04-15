@@ -20,10 +20,10 @@
  - Por lo tanto pueden aparecer NULLS en la tabla derecha RIGHT
 
 ```
-SELECT left_tbl.*
-  FROM left_tbl 
-  "LEFT JOIN" right_tbl ON left_tbl.id = right_tbl.id
-  WHERE right_tbl.id IS NULL;
+SELECT left_table.*
+  FROM left_table 
+  LEFT JOIN right_table ON left_table.id = right_table.id
+  WHERE right_table.id IS NULL;
 ```
 
 ### RIGHT OUTER JOIN
