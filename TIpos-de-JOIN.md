@@ -16,7 +16,7 @@
 
 ### LEFT OUTER JOIN (o LEFT JOIN)
 
- - Mantiene siempre los ID's de la "LEFT" Table
+ - Mantiene siempre los ID's de la *LEFT* Table
  - Por lo tanto pueden aparecer NULLS en la tabla derecha RIGHT
 
 ```
