@@ -1,6 +1,12 @@
-A continuación Tipo de Joins
+- [OUTER JOIN vs. INNER JOIN](#outer-join-vs-inner-join)
+	- [LEFT OUTER JOIN (o LEFT JOIN)](#left-outer-join-o-left-join)
+		- [RIGHT OUTER JOIN](#right-outer-join)
+- [INNER JOIN](#inner-join)
+- [FULL OUTER JOIN](#full-outer-join)
+- [Otros tipos de JOIN](#otros-tipos-de-join)
 
-# 1 OUTER JOIN vs. INNER JOIN
+
+# OUTER JOIN vs. INNER JOIN
 
 - Resultado nos da una tabla
   (Une dos tablas, a la izquierda la tabla que llamaremos LEFT, a la derecha la tabla RIGHT)
@@ -8,7 +14,7 @@ A continuación Tipo de Joins
 - Se juntan las tablas según un ID que viene especificado en con el ON
 - No hace falta especificar OUTER
 
-### - Left Outer Join (or Left Join)
+### LEFT OUTER JOIN (o LEFT JOIN)
 
  - Mantiene siempre los ID's de la "LEFT" Table
  - Por lo tanto pueden aparecer NULLS en la tabla derecha RIGHT
@@ -20,22 +26,22 @@ SELECT left_tbl.*
   WHERE right_tbl.id IS NULL;
 ```
 
-## B) Right Outer Join
+#### RIGHT OUTER JOIN
 
   - Mantiene siempre los ID's de la "Right" Table
   - Por lo tanto pueden aparecer NULLS en la tabla izquierda LEFT.
 
-# 2. INNER JOIN
+# INNER JOIN
 
 - Solo devuelve los datos que concuerdan con la query. 
 - NO devuelve NULLS. 
 - Es la tipica SELECT * FROM tabla WHERE condicion
 
-# 3. FULL Outer Join
+# FULL OUTER JOIN
 
 - Es unir un Left Join y un Right Join (es decir pueden aparecer nulls a ambos lados)
 
-# 4. OTROS TIPOS DE JOIN
+# Otros tipos de JOIN
 
 - Cross Join
 Hace la combinación de todos los valores posibles de ambas tablas
