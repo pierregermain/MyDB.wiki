@@ -1,6 +1,6 @@
 A continuación Tipo de Joins
 
-# 1.1 OUTER JOIN vs. INNER JOIN
+# 1 OUTER JOIN vs. INNER JOIN
 
 - Resultado nos da una tabla
   (Une dos tablas, a la izquierda la tabla que llamaremos LEFT, a la derecha la tabla RIGHT)
@@ -25,17 +25,17 @@ SELECT left_tbl.*
   - Mantiene siempre los ID's de la "Right" Table
   - Por lo tanto pueden aparecer NULLS en la tabla izquierda LEFT.
 
-# 1.2. INNER JOIN
+# 2. INNER JOIN
 
 - Solo devuelve los datos que concuerdan con la query. 
 - NO devuelve NULLS. 
 - Es la tipica SELECT * FROM tabla WHERE condicion
 
-# 1.3 FULL Outer Join
+# 3. FULL Outer Join
 
 - Es unir un Left Join y un Right Join (es decir pueden aparecer nulls a ambos lados)
 
-# 1.4 OTROS TIPOS DE JOIN
+# 4. OTROS TIPOS DE JOIN
 
 - Cross Join
 Hace la combinación de todos los valores posibles de ambas tablas
