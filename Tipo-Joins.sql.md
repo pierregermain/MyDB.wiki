@@ -8,7 +8,7 @@ A continuación Tipo de Joins
 - Se juntan las tablas según un ID que viene especificado en con el ON
 - No hace falta especificar OUTER
 
-## A) Left Outer Join (or Left Join)
+### - Left Outer Join (or Left Join)
 
  - Mantiene siempre los ID's de la "LEFT" Table
  - Por lo tanto pueden aparecer NULLS en la tabla derecha RIGHT
